@@ -1,0 +1,385 @@
+/* =========================================================
+   TRADING LAB — scroll-driven card deal & flip sequence
+   Semua style di-scope ke .tl-root (prefix tl-) supaya
+   tidak bertabrakan dengan section lain.
+========================================================= */
+
+.tl-root {
+  --tl-dark: #000000;
+  --tl-light: #f5f5f5;
+  --tl-light2: #ebebeb;
+
+  /*
+   * Permukaan kartu kini monokrom (putih -> abu
+   * terang) sesuai color system baru; aksen emerald
+   * hanya di hover/focus dan hint "Open".
+   */
+  --tl-accent-1: #ffffff;
+  --tl-accent-2: #f5f5f5;
+  --tl-accent-3: #e4e4e4;
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.tl-section {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+
+  /*
+   * Hitam solid: memblokir ambient glow fixed di belakang
+   * supaya tidak ada perbedaan tone hitam yang muncul
+   * sebagai garis lurus di batas section ini dengan
+   * curved band ProjectHero di atasnya.
+   */
+  background: var(--tl-dark);
+}
+
+.tl-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 6rem 2rem;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.tl-header {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: center;
+}
+
+/* =========================================================
+   CARDS ROW
+========================================================= */
+
+.tl-cards {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12.5%;
+  right: 12.5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Kartu luar — target transform GSAP (div) */
+
+.tl-card {
+  flex: 1;
+  position: relative;
+  aspect-ratio: 5 / 7;
+  perspective: 1000px;
+  display: block;
+  border-radius: 1rem;
+}
+
+/* Wrapper float — keyframes CSS jalan terus di sini,
+   di antara transform scrub (di .tl-card) dan flip
+   (di .tl-flip-inner), jadi ketiganya compose. */
+
+.tl-card-float {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes tl-floating {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+
+  50% {
+    transform: translate(-50%, -55%);
+  }
+}
+
+/* =========================================================
+   FLIP STRUCTURE
+========================================================= */
+
+.tl-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.tl-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  overflow: hidden;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  color: var(--tl-dark);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.38),
+    0 6px 16px rgba(0, 0, 0, 0.22);
+  transition:
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* hairline frame dalam ala kartu poker */
+
+.tl-face::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  pointer-events: none;
+}
+
+.tl-card:hover .tl-face,
+.tl-card:focus-visible .tl-face {
+  filter: brightness(1.04);
+  box-shadow:
+    0 30px 64px rgba(0, 0, 0, 0.46),
+    0 10px 22px rgba(0, 0, 0, 0.26),
+    0 0 40px rgba(16, 185, 129, 0.15);
+}
+
+.tl-front {
+  justify-content: space-between;
+  align-items: center;
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.045),
+    rgba(0, 0, 0, 0) 42%
+  );
+}
+
+#tl-card-1 .tl-front {
+  background: var(--tl-accent-1);
+}
+
+#tl-card-2 .tl-front {
+  background: var(--tl-accent-2);
+}
+
+#tl-card-3 .tl-front {
+  background: var(--tl-accent-3);
+}
+
+.tl-back {
+  justify-content: space-between;
+  gap: 1rem;
+  background: #ffffff;
+  transform: rotateY(180deg);
+}
+
+/* Badge nomor kecil di title row */
+
+.tl-num {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 0.3rem;
+  padding: 0.14rem 0.42rem;
+  font-size: 0.62rem;
+}
+
+/* Body tengah front — logo + deskripsi singkat */
+
+.tl-front-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+  padding: 0 0.25rem;
+}
+
+.tl-icon-chip {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 999px;
+  background: #0f0f0f;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+.tl-icon-chip svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.tl-blurb {
+  font-size: 0.72rem;
+  line-height: 1.55;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.62);
+  max-width: 88%;
+}
+
+/* Title rows (mono uppercase) */
+
+.tl-title-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-family:
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Body tengah back — judul besar + tombol akses */
+
+.tl-back-body {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+.tl-back-title {
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #0a0a0a;
+  max-width: 92%;
+}
+
+/*
+ * Tombol "Open Section" di back memakai komponen
+ * FlowButton (variant light) — style-nya di component.
+ */
+
+/* =========================================================
+   DESKTOP — pose awal (harus identik dengan frame pertama
+   scrub supaya tidak ada jump) + floating animation
+========================================================= */
+
+@media (min-width: 1024px) {
+  /* Header absolut di paling atas section, mepet ke atas,
+     supaya tidak pernah tertutup barisan kartu */
+
+  .tl-header {
+    position: absolute;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    transform: translateY(400%);
+    will-change: transform;
+  }
+
+  /* Area kartu digeser ke bawah — mulai di bawah header,
+     jadi tidak ada zona tumpang tindih */
+
+  .tl-cards {
+    top: 11.5rem;
+  }
+
+  .tl-card {
+    opacity: 0;
+  }
+
+  #tl-card-1 {
+    transform: translateX(100%) translateY(-100%) rotate(-5deg) scale(0.25);
+    z-index: 3;
+  }
+
+  #tl-card-2 {
+    transform: translateX(0%) translateY(-100%) rotate(0deg) scale(0.25);
+    z-index: 2;
+  }
+
+  #tl-card-3 {
+    transform: translateX(-100%) translateY(-100%) rotate(5deg) scale(0.25);
+    z-index: 1;
+  }
+
+  .tl-card-float {
+    animation: tl-floating 2s infinite ease-in-out;
+  }
+
+  #tl-card-2 .tl-card-float {
+    animation-delay: 0.25s;
+  }
+
+  #tl-card-3 .tl-card-float {
+    animation-delay: 0.5s;
+  }
+}
+
+/* =========================================================
+   MOBILE / FALLBACK — tanpa ScrollTrigger:
+   kolom statis, flip sudah "terbuka" lewat CSS
+========================================================= */
+
+@media (max-width: 1023px) {
+  .tl-section {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .tl-stage {
+    height: auto;
+    min-height: 100svh;
+    padding: 6rem 1.25rem;
+  }
+
+  .tl-cards {
+    position: relative;
+    inset: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    margin-top: 3rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .tl-card {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 2rem;
+  }
+
+  /* flip pre-resolved: back tampil, front menghadap keluar */
+
+  .tl-front {
+    transform: rotateY(180deg);
+  }
+
+  .tl-back {
+    transform: rotateY(0deg);
+  }
+}

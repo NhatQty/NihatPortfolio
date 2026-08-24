@@ -22,7 +22,7 @@ export default function ScrollProgress() {
         h-[2px]
         w-full
         origin-left
-        bg-blue-500
+        bg-emerald-500
         will-change-transform
       "
       style={{

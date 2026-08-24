@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { ArrowRight, Award } from "lucide-react";
+import { Award } from "lucide-react";
+
+import FlowButton from "@/components/ui/FlowButton";
 import Container from "@/lib/container";
 
 export default function Certificates() {
@@ -9,7 +10,7 @@ export default function Certificates() {
         <div className="rounded-3xl border border-zinc-800 bg-zinc-900/60 p-10 md:p-14">
           <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between">
             <div className="max-w-2xl">
-              <p className="mb-4 text-lg font-bold uppercase tracking-[0.4em] text-blue-500">
+              <p className="mb-4 text-lg font-bold uppercase tracking-[0.4em] text-emerald-500">
                 Certificates
               </p>
 
@@ -26,7 +27,7 @@ export default function Certificates() {
 
             <div className="flex flex-col items-start md:items-end gap-5">
               <div className="flex items-center gap-3">
-                <Award className="h-12 w-12 text-blue-500" />
+                <Award className="h-12 w-12 text-zinc-300" />
 
                 <div>
                   <h3 className="text-5xl font-bold">0+</h3>
@@ -36,13 +37,11 @@ export default function Certificates() {
                 </div>
               </div>
 
-              <Link
+              <FlowButton
+                text="View All Certificates"
                 href="/certificates"
-                className="inline-flex items-center gap-2 rounded-full border border-blue-500 px-6 py-3 text-blue-400 transition hover:bg-blue-500 hover:text-white"
-              >
-                View All Certificates
-                <ArrowRight size={18} />
-              </Link>
+                variant="dark"
+              />
             </div>
           </div>
         </div>

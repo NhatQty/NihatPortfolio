@@ -11,11 +11,11 @@ import Hero from "@/components/home/Hero";
 import SectionDivider from "@/components/home/SectionDivider";
 import About from "@/components/home/About";
 import TechStack from "@/components/home/TechStack";
-import Projects from "@/components/home/Projects";
+import ProjectHero from "@/components/ProjectHero";
 import TradingLab from "@/components/home/TradingLab";
 import Certificates from "@/components/home/Certificates";
 
-import Footer from "@/components/home/Footer";
+import { Footerdemo } from "@/components/ui/footer-section";
 
 
 
@@ -61,8 +61,8 @@ export default function Home() {
         {/* TECH STACK */}
         <TechStack />
 
-        {/* PROJECTS */}
-        <Projects />
+        {/* PROJECTS — MACBOOK HERO */}
+        <ProjectHero />
 
         {/* TRADING LAB */}
         <TradingLab />
@@ -71,7 +71,7 @@ export default function Home() {
         <Certificates />
 
         {/* FOOTER */}
-        <Footer />
+        <Footerdemo />
       </main>
 
       <Background />

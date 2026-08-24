@@ -1,14 +1,86 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --background: #000000;
+  --foreground: #ffffff;
 
-  --card: #18181b;
-  --border: #27272a;
+  --card: #0a0a0a;
+  --border: #1f1f1f;
+  --sidebar-border: #1f1f1f;
 
-  --primary: #3b82f6;
-  --secondary: #a1a1aa;
+  --primary: #10b981;
+  --primary-foreground: #ffffff;
+  --secondary: #a3a3a3;
+  --secondary-foreground: #09090b;
+
+  --muted: #18181b;
+  --muted-foreground: #a3a3a3;
+
+  --accent: #18181b;
+  --accent-foreground: #fafafa;
+  --input: #27272a;
+  --ring: #10b981;
+  --popover: #0a0a0a;
+  --popover-foreground: #fafafa;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+}
+
+/*
+ * Palet terang — hanya berlaku di dalam elemen ber-class
+ * .footer-light (toggle Switch pada footer). Tidak menyentuh
+ * token global karena situs ini permanen gelap.
+ */
+.footer-light {
+  --background: #fafafa;
+  --foreground: #111111;
+
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --sidebar-border: #e4e4e7;
+
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #e4e4e7;
+  --secondary-foreground: #111111;
+
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+
+  --accent: #f4f4f5;
+  --accent-foreground: #111111;
+  --input: #d4d4d8;
+  --ring: #059669;
+  --popover: #ffffff;
+  --popover-foreground: #111111;
+}
+
+/*
+ * Mapping token shadcn/ui ke utility Tailwind v4.
+ * Tanpa ini kelas seperti bg-card / text-primary /
+ * bg-muted tidak menghasilkan CSS apa pun.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 }
 
 
@@ -32,6 +104,226 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+/* =========================================================
+   TELESCOPE SPOTLIGHT — TECH STACK SECTION
+   Semua selector di-scope ke .spotlight supaya tidak
+   bocor ke bagian lain halaman.
+   ========================================================= */
+
+.spotlight {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.spotlight-intro-text-wrapper {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 3;
+}
+
+.spotlight-intro-text {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  will-change: transform;
+}
+
+.spotlight-intro-text:first-child {
+  justify-content: flex-end;
+}
+
+.spotlight-intro-text p {
+  font-size: clamp(40px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #fff;
+
+  /*
+   * Putih + blend difference: otomatis terlihat putih
+   * di atas page gelap dan hitam di atas panel putih,
+   * termasuk di garis batas saat panel sedang tumbuh.
+   */
+  mix-blend-mode: difference;
+}
+
+/*
+ * Panel full-bleed berwarna putih — menggantikan
+ * foto background. Tetap zoom-reveal scale(0) -> scale(1).
+ */
+.spotlight-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #ffffff;
+  transform: scale(0);
+  will-change: transform;
+}
+
+.spotlight-titles-container {
+  position: absolute;
+  top: 0;
+  left: 15vw;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: polygon(
+    50svh 0px,
+    0px 50%,
+    50svh 100%,
+    100% calc(100% + 100svh),
+    100% -100svh
+  );
+  --before-opacity: 0;
+  --after-opacity: 0;
+}
+
+.spotlight-titles-container::before,
+.spotlight-titles-container::after {
+  content: "";
+  position: absolute;
+  width: 100svh;
+  height: 2.5px;
+  background: #101010;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.spotlight-titles-container::before {
+  top: 0;
+  left: 0;
+  transform: rotate(-45deg) translate(-7rem);
+  opacity: var(--before-opacity);
+}
+
+.spotlight-titles-container::after {
+  bottom: 0;
+  left: 0;
+  transform: rotate(45deg) translate(-7rem);
+  opacity: var(--after-opacity);
+}
+
+.spotlight-titles {
+  position: relative;
+  left: 15%;
+  width: 75%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  transform: translateY(100%);
+  z-index: 2;
+}
+
+.spotlight-titles h3 {
+  color: #101010;
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  opacity: 0.25;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-images {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  min-width: 300px;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/*
+ * Minicard alat: logo + nama + deskripsi singkat.
+ * Ukuran 200x150 dipertahankan karena offset centering
+ * kurva bezier (-100/-75) mengikat ke dimensi ini.
+ */
+.spotlight-img {
+  position: absolute;
+  width: 200px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 15, 15, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(15, 15, 15, 0.18);
+  will-change: transform;
+}
+
+.spotlight-img img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.spotlight-img .name {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #101010;
+}
+
+.spotlight-img .desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #71717a;
+}
+
+.spotlight-header {
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  transform: translateY(-50%);
+  color: #101010;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  opacity: 0;
+}
+
+@media (max-width: 1000px) {
+  .spotlight-titles h3 {
+    font-size: 2rem;
+  }
+
+  .spotlight-titles-container {
+    clip-path: none;
+  }
+
+  .spotlight-titles-container::before,
+  .spotlight-titles-container::after {
+    display: none;
+  }
+
+  .spotlight-titles {
+    left: 0;
+  }
+
+  .spotlight-header {
+    display: none;
+  }
+}
+
 .bg-noise {
   position: relative;
 }

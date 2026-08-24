@@ -1,779 +1,487 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 /* =========================================================
-   TYPES
+   DATA
 ========================================================= */
 
-type TechItem = {
-  id: string;
+type SpotlightItem = {
   name: string;
   logo: string;
-  color: string;
+  desc: string;
 };
 
-type OrbitProps = {
-  size: number;
-  children?: React.ReactNode;
-  dashed?: boolean;
-  animated?: boolean;
-  duration?: number;
-};
+const DEVICON =
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons";
 
-/* =========================================================
-   UTILS
-
-   Framer Motion renders x/y transforms with slightly different
-   floating point precision on the server vs. the client (server
-   emits full JS float precision, client rounds through its own
-   motion-value formatter). That mismatch is what was causing the
-   hydration warning. Rounding to a fixed precision *before*
-   handing the numbers to `motion.div` guarantees the server and
-   client always compute the exact same string.
-========================================================= */
-
-function round(value: number, precision = 4) {
-  const factor = 10 ** precision;
-  return Math.round(value * factor) / factor;
-}
-
-/* =========================================================
-   CENTER ICONS
-========================================================= */
-
-function ComputerIcon({ color }: { color: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="36"
-      height="36"
-      fill="none"
-      stroke={color}
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect x="2.5" y="4" width="19" height="12.5" rx="1.5" />
-      <line x1="8" y1="20.5" x2="16" y2="20.5" />
-      <line x1="12" y1="16.5" x2="12" y2="20.5" />
-    </svg>
-  );
-}
-
-function CandlestickIcon({ color }: { color: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="36" height="36" fill="none">
-      <line
-        x1="5"
-        y1="3"
-        x2="5"
-        y2="21"
-        stroke={color}
-        strokeWidth="1"
-        opacity="0.6"
-      />
-
-      <rect x="3" y="9" width="4" height="7" rx="0.5" fill="#4ADE80" />
-
-      <line
-        x1="12"
-        y1="2"
-        x2="12"
-        y2="22"
-        stroke={color}
-        strokeWidth="1"
-        opacity="0.6"
-      />
-
-      <rect x="10" y="5" width="4" height="9" rx="0.5" fill="#F87171" />
-
-      <line
-        x1="19"
-        y1="4"
-        x2="19"
-        y2="19"
-        stroke={color}
-        strokeWidth="1"
-        opacity="0.6"
-      />
-
-      <rect x="17" y="11" width="4" height="6" rx="0.5" fill="#4ADE80" />
-    </svg>
-  );
-}
-
-/* =========================================================
-   LOGO
-========================================================= */
-
-function Logo({
-  src,
-  alt,
-  color,
-}: {
-  src: string;
-  alt: string;
-  color: string;
-}) {
-  return (
-    <div className="relative flex h-full w-full items-center justify-center">
-      {/* Static glow — no infinite animation */}
-      <div
-        className="pointer-events-none absolute inset-[10px] rounded-full opacity-[0.10] blur-[7px]"
-        style={{ backgroundColor: color }}
-      />
-
-      <img
-        src={src}
-        alt={alt}
-        draggable={false}
-        loading="lazy"
-        decoding="async"
-        className="relative z-10 h-[30px] w-[30px] object-contain"
-      />
-    </div>
-  );
-}
-
-/* =========================================================
-   PROGRAMMING / DATA
-========================================================= */
-
-const programmingStack: TechItem[] = [
+const spotlightItems: SpotlightItem[] = [
   {
-    id: "python",
     name: "Python",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-    color: "#3776AB",
+    logo: `${DEVICON}/python/python-original.svg`,
+    desc: "Core language for data & automation",
   },
   {
-    id: "go",
-    name: "Go",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",
-    color: "#00ADD8",
-  },
-  {
-    id: "javascript",
-    name: "JavaScript",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-    color: "#F7DF1E",
-  },
-  {
-    id: "typescript",
     name: "TypeScript",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-    color: "#3178C6",
+    logo: `${DEVICON}/typescript/typescript-original.svg`,
+    desc: "Type-safe JavaScript at scale",
   },
   {
-    id: "react",
+    name: "JavaScript",
+    logo: `${DEVICON}/javascript/javascript-original.svg`,
+    desc: "Interactive web experiences",
+  },
+  {
+    name: "Go",
+    logo: `${DEVICON}/go/go-original.svg`,
+    desc: "Fast, concurrent backend services",
+  },
+  {
     name: "React",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-    color: "#61DAFB",
+    logo: `${DEVICON}/react/react-original.svg`,
+    desc: "Component-based UI development",
   },
   {
-    id: "nextjs",
     name: "Next.js",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-    color: "#FFFFFF",
+    logo: `${DEVICON}/nextjs/nextjs-original.svg`,
+    desc: "Full-stack React framework",
   },
   {
-    id: "numpy",
-    name: "NumPy",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
-    color: "#4D77CF",
-  },
-  {
-    id: "pandas",
-    name: "Pandas",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
-    color: "#FFFFFF",
-  },
-  {
-    id: "mysql",
     name: "MySQL",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-    color: "#4479A1",
+    logo: `${DEVICON}/mysql/mysql-original.svg`,
+    desc: "Relational database engine",
   },
   {
-    id: "postgresql",
-    name: "PostgreSQL",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-    color: "#4169E1",
-  },
-  {
-    id: "powerbi",
     name: "Power BI",
     logo: "/icons/powerbi.png",
-    color: "#F2C811",
+    desc: "Dashboards & BI reporting",
   },
   {
-    id: "git",
-    name: "Git",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    color: "#F05032",
-  },
-  {
-    id: "github",
-    name: "GitHub",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
-    color: "#FFFFFF",
-  },
-];
-
-/* =========================================================
-   TRADING
-========================================================= */
-
-const tradingStack: TechItem[] = [
-  {
-    id: "tradingview",
     name: "TradingView",
     logo: "https://cdn.simpleicons.org/tradingview/2962FF",
-    color: "#2962FF",
+    desc: "Charting & market analysis",
   },
   {
-    id: "mt5",
-    name: "MetaTrader 5",
-    logo: "/icons/mt5.png",
-    color: "#00AEEF",
-  },
-  {
-    id: "exness",
     name: "Exness",
     logo: "/icons/exness.png",
-    color: "#FFFFFF",
+    desc: "Forex & CFD broker platform",
   },
   {
-    id: "fxreplay",
-    name: "FX Replay",
-    logo: "/icons/fxreplay.png",
-    color: "#5CA9FF",
-  },
-  {
-    id: "neubro",
     name: "Neubro AI",
     logo: "/icons/neubroai.webp",
-    color: "#9B87F5",
+    desc: "AI-assisted market insight",
+  },
+  {
+    name: "MetaTrader 5",
+    logo: "/icons/mt5.png",
+    desc: "Trade execution & testing",
+  },
+  {
+    name: "FX Replay",
+    logo: "/icons/fxreplay.png",
+    desc: "Backtesting & trade replay",
   },
 ];
 
-/* =========================================================
-   ORBIT
-========================================================= */
-
-function Orbit({
-  size,
-  children,
-  dashed = false,
-  animated = false,
-  duration = 45,
-}: OrbitProps) {
-  const style = {
-    width: size,
-    height: size,
-    marginLeft: -size / 2,
-    marginTop: -size / 2,
-    border: dashed
-      ? "1px dashed rgba(96,165,250,.13)"
-      : "1px solid rgba(96,165,250,.09)",
-  };
-
-  if (!animated) {
-    return (
-      <div className="absolute left-1/2 top-1/2 rounded-full" style={style}>
-        {children}
-      </div>
-    );
-  }
-
-  return (
-    <motion.div
-      className="absolute left-1/2 top-1/2 rounded-full will-change-transform"
-      style={style}
-      animate={{ rotate: 360 }}
-      transition={{
-        duration,
-        repeat: Infinity,
-        ease: "linear",
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
+/*
+ * gap    = jeda progress antar minicard yang terbang
+ * speed  = porsi progress yang dipakai tiap penerbangan
+ * arcRadius = lengkungan horizontal kurva bezier
+ * Ketiganya saling tergantung. Dengan 15 item, last flight
+ * harus selesai tepat di switchProgress = 1:
+ * 14 * gap + speed = 1  ->  gap 0.05 + speed 0.3.
+ */
+const config = { gap: 0.05, speed: 0.3, arcRadius: 500 };
 
 /* =========================================================
-   PLANET
-========================================================= */
-
-function Planet({
-  item,
-  angle,
-  radius,
-  delay,
-}: {
-  item: TechItem;
-  angle: number;
-  radius: number;
-  delay: number;
-}) {
-  // Rounded so the server-rendered transform string and the
-  // client-hydrated transform string are byte-for-byte identical.
-  const x = round(Math.cos(angle) * radius);
-  const y = round(Math.sin(angle) * radius);
-
-  return (
-    <motion.div
-      className="absolute left-1/2 top-1/2 z-30 will-change-transform"
-      style={{
-        x,
-        y,
-        marginLeft: -34,
-        marginTop: -34,
-      }}
-      initial={{
-        opacity: 0,
-        scale: 0.85,
-      }}
-      animate={{
-        opacity: 1,
-        scale: 1,
-      }}
-      transition={{
-        delay,
-        duration: 0.55,
-        ease: "easeOut",
-      }}
-    >
-      {/* Static subtle glow */}
-      <div
-        className="pointer-events-none absolute inset-[-5px] rounded-full opacity-[0.08] blur-[6px]"
-        style={{ background: item.color }}
-      />
-
-      <motion.div
-        className="
-          relative
-          flex
-          h-[70px]
-          w-[70px]
-          items-center
-          justify-center
-          rounded-full
-          border
-          border-white/[0.14]
-          bg-[#070A12]
-          shadow-[inset_0_0_18px_rgba(255,255,255,.03)]
-        "
-        whileHover={{
-          scale: 1.12,
-          borderColor: "rgba(147,197,253,.45)",
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 350,
-          damping: 24,
-        }}
-      >
-        <div className="absolute inset-[5px] rounded-full border border-white/[0.05]" />
-
-        <Logo src={item.logo} alt={item.name} color={item.color} />
-      </motion.div>
-    </motion.div>
-  );
-}
-
-/* =========================================================
-   RING CONFIG
-========================================================= */
-
-type RingConfig = {
-  size: number;
-  populated: boolean;
-  dashed?: boolean;
-  animated?: boolean;
-};
-
-/* =========================================================
-   SOLAR SYSTEM
-========================================================= */
-
-function SolarSystem({
-  title,
-  subtitle,
-  items,
-  variant,
-  active,
-  rotating,
-}: {
-  title: string;
-  subtitle: string;
-  items: TechItem[];
-  variant: "programming" | "trading";
-  active: boolean;
-  rotating: boolean;
-}) {
-  const programming = variant === "programming";
-
-  const accent = programming ? "#38BDF8" : "#A78BFA";
-
-  /*
-   * Hanya orbit yang membawa logo yang bergerak.
-   * Ring dekoratif tetap static.
-   */
-  const rings: RingConfig[] = programming
-    ? [
-        { size: 190, populated: false, animated: false },
-        { size: 300, populated: true, animated: true },
-        { size: 400, populated: false, dashed: true, animated: false },
-        { size: 500, populated: true, dashed: true, animated: true },
-      ]
-    : [
-        { size: 210, populated: false, animated: false },
-        { size: 340, populated: true, animated: true },
-        { size: 460, populated: false, dashed: true, animated: false },
-      ];
-
-  const populatedRings = rings
-    .map((ring, index) => ({ ...ring, index }))
-    .filter((ring) => ring.populated);
-
-  const groups: TechItem[][] = populatedRings.map(() => []);
-
-  items.forEach((item, index) => {
-    const groupIndex = index % populatedRings.length;
-    groups[groupIndex].push(item);
-  });
-
-  return (
-    <motion.div
-      className="
-        relative
-        flex
-        min-h-[700px]
-        flex-1
-        items-center
-        justify-center
-      "
-      initial={{ opacity: 0, y: 24 }}
-      animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      transition={{ duration: 0.65 }}
-    >
-      {/* LABEL */}
-
-      <div className="absolute left-1/2 top-0 z-50 -translate-x-1/2 text-center">
-        <motion.div
-          className="
-            text-sm
-            font-semibold
-            uppercase
-            tracking-[0.35em]
-            md:text-base
-          "
-          style={{ color: accent }}
-          initial={{ opacity: 0, y: -8 }}
-          animate={active ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          {title}
-        </motion.div>
-
-        <motion.div
-          className="
-            mt-2
-            text-xs
-            tracking-wide
-            text-white/30
-            md:text-sm
-          "
-          initial={{ opacity: 0 }}
-          animate={{ opacity: active ? 1 : 0 }}
-          transition={{ delay: 0.45, duration: 0.5 }}
-        >
-          {subtitle}
-        </motion.div>
-      </div>
-
-      {/* SYSTEM */}
-
-      <div className="relative h-[560px] w-[560px]">
-        {/* Static ambient glow */}
-        <div
-          className="
-            pointer-events-none
-            absolute
-            left-1/2
-            top-1/2
-            h-[230px]
-            w-[230px]
-            -translate-x-1/2
-            -translate-y-1/2
-            rounded-full
-            opacity-[0.07]
-            blur-[55px]
-          "
-          style={{ background: accent }}
-        />
-
-        {/* CORE */}
-
-        <motion.div
-          className="
-            absolute
-            left-1/2
-            top-1/2
-            z-50
-            flex
-            h-[110px]
-            w-[110px]
-            -translate-x-1/2
-            -translate-y-1/2
-            items-center
-            justify-center
-            rounded-full
-            border-2
-            bg-[#060910]
-          "
-          style={{ borderColor: `${accent}55` }}
-          initial={{ scale: 0.85, opacity: 0 }}
-          animate={
-            active
-              ? { scale: 1, opacity: 1 }
-              : { scale: 0.85, opacity: 0 }
-          }
-          transition={{ delay: 0.45, duration: 0.6, ease: "easeOut" }}
-        >
-          {/* Static core glow */}
-          <div
-            className="
-              pointer-events-none
-              absolute
-              inset-[-12px]
-              rounded-full
-              opacity-[0.12]
-              blur-[12px]
-            "
-            style={{ background: accent }}
-          />
-
-          <div className="relative">
-            {programming ? (
-              <ComputerIcon color={accent} />
-            ) : (
-              <CandlestickIcon color={accent} />
-            )}
-          </div>
-        </motion.div>
-
-        {/* RINGS */}
-
-        {rings.map((ring, ringIndex) => {
-          const populatedData = populatedRings.find(
-            (item) => item.index === ringIndex
-          );
-
-          const groupItems = populatedData
-            ? groups[populatedRings.indexOf(populatedData)]
-            : [];
-
-          return (
-            <Orbit
-              key={ringIndex}
-              size={ring.size}
-              duration={48 + ringIndex * 8}
-              dashed={ring.dashed}
-              animated={rotating && Boolean(ring.animated)}
-            >
-              {groupItems.map((item, itemIndex) => {
-                const angle =
-                  (itemIndex / groupItems.length) * Math.PI * 2 +
-                  ringIndex * 0.5;
-
-                return (
-                  <Planet
-                    key={item.id}
-                    item={item}
-                    angle={angle}
-                    radius={ring.size / 2}
-                    delay={0.6 + ringIndex * 0.1 + itemIndex * 0.05}
-                  />
-                );
-              })}
-            </Orbit>
-          );
-        })}
-      </div>
-    </motion.div>
-  );
-}
-
-/* =========================================================
-   MAIN TECH STACK
+   MAIN TECH STACK — TELESCOPE SPOTLIGHT
 ========================================================= */
 
 export default function TechStack() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  /*
+   * Ref ini menempel LANGSUNG ke <section className="spotlight">
+   * karena node yang sama adalah trigger SEKALIGUS pin target.
+   */
+  const rootRef = useRef<HTMLElement | null>(null);
+  const beneathRef = useRef<HTMLDivElement | null>(null);
+  const beyondRef = useRef<HTMLDivElement | null>(null);
+  const headerRef = useRef<HTMLDivElement | null>(null);
+  const titlesRef = useRef<HTMLDivElement | null>(null);
+  const titlesContainerRef = useRef<HTMLDivElement | null>(
+    null
+  );
+  const titleRefs = useRef<Array<HTMLHeadingElement | null>>(
+    []
+  );
+  const imageRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  // `visible` = sticky, drives the one-time entrance fade/slide-in.
-  // `inView`  = toggles on every scroll in/out, only used to
-  //             pause/resume the infinite orbit rotation so it
-  //             doesn't spin forever off-screen and eat GPU.
-  const [inView, setInView] = useState(false);
+  /*
+   * Judul aktif dipegang React state — dipakai untuk
+   * highlight judul yang lewat di tengah viewfinder.
+   */
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
+    const root = rootRef.current;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const intersecting = Boolean(entry?.isIntersecting);
-        setInView(intersecting);
-        if (intersecting) setVisible(true);
-      },
-      { threshold: 0.12 }
-    );
+    if (!root) return;
 
-    observer.observe(section);
-    return () => observer.disconnect();
+    let cancelled = false;
+    let currentActiveIndex = 0;
+
+    const ctx = gsap.context(() => {
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches
+      ) {
+        /*
+         * Tanpa animasi: tampilkan frame statis —
+         * panel putih full + dua kata di tengah.
+         */
+        gsap.set(".spotlight-bg", { scale: 1 });
+
+        return;
+      }
+
+      /* =====================================================
+          LOOKUPS (scoped ke root)
+      ====================================================== */
+
+      const introTextElements = [
+        beneathRef.current,
+        beyondRef.current,
+      ].filter(
+        (element): element is HTMLDivElement =>
+          element !== null
+      );
+
+      const bgPanel =
+        root.querySelector<HTMLElement>(".spotlight-bg");
+
+      const titleElements = titleRefs.current;
+      const imageElements = imageRefs.current;
+
+      /* =====================================================
+          INITIAL STATE + PRELOAD LOGO
+      ====================================================== */
+
+      imageElements.forEach((image) => {
+        gsap.set(image, { opacity: 0 });
+      });
+
+      spotlightItems.forEach(({ logo }) => {
+        const preload = new Image();
+        preload.src = logo;
+      });
+
+      /* =====================================================
+          ARC GEOMETRY — dihitung sekali saat mount
+      ====================================================== */
+
+      const containerWidth = window.innerWidth * 0.3;
+      const containerHeight = window.innerHeight;
+
+      const arcStartX = containerWidth - 220;
+      const arcStartY = -200;
+      const arcEndY = containerHeight + 200;
+      const arcControlPointX = arcStartX + config.arcRadius;
+      const arcControlPointY = containerHeight / 2;
+
+      function getBezierPosition(t: number) {
+        const x =
+          (1 - t) * (1 - t) * arcStartX +
+          2 * (1 - t) * t * arcControlPointX +
+          t * t * arcStartX;
+
+        const y =
+          (1 - t) * (1 - t) * arcStartY +
+          2 * (1 - t) * t * arcControlPointY +
+          t * t * arcEndY;
+
+        return { x, y };
+      }
+
+      function getImgProgressState(
+        index: number,
+        overallProgress: number
+      ) {
+        const startTime = index * config.gap;
+        const endTime = startTime + config.speed;
+
+        if (overallProgress < startTime) return -1;
+        if (overallProgress > endTime) return 2;
+
+        return (
+          (overallProgress - startTime) / config.speed
+        );
+      }
+
+      /* =====================================================
+          SATU SCROLLTRIGGER — pin + scrub, tanpa timeline
+      ====================================================== */
+
+      ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: `+=${window.innerHeight * 10}px`,
+        pin: true,
+        pinSpacing: true,
+        scrub: 1,
+        onUpdate: (self) => {
+          const progress = self.progress;
+
+          if (progress <= 0.2) {
+            /* PHASE 1 — split kata + zoom-reveal panel putih */
+
+            const animationProgress = progress / 0.2;
+
+            gsap.set(introTextElements[0], {
+              x:
+                -animationProgress *
+                window.innerWidth *
+                0.6,
+              opacity: 1,
+            });
+
+            gsap.set(introTextElements[1], {
+              x:
+                animationProgress *
+                window.innerWidth *
+                0.6,
+              opacity: 1,
+            });
+
+            gsap.set(bgPanel, {
+              scale: animationProgress,
+            });
+
+            imageElements.forEach((image) => {
+              gsap.set(image, { opacity: 0 });
+            });
+
+            gsap.set(headerRef.current, { opacity: 0 });
+
+            gsap.set(titlesContainerRef.current, {
+              "--before-opacity": "0",
+              "--after-opacity": "0",
+            });
+          } else if (progress <= 0.25) {
+            /* PHASE 2 — handoff ke viewfinder */
+
+            gsap.set(bgPanel, { scale: 1 });
+
+            introTextElements.forEach((element) => {
+              gsap.set(element, { opacity: 0 });
+            });
+
+            imageElements.forEach((image) => {
+              gsap.set(image, { opacity: 0 });
+            });
+
+            gsap.set(headerRef.current, { opacity: 1 });
+
+            gsap.set(titlesContainerRef.current, {
+              "--before-opacity": "1",
+              "--after-opacity": "1",
+            });
+          } else if (progress <= 0.95) {
+            /* PHASE 3 — titles scroll + penerbangan bezier */
+
+            gsap.set(bgPanel, { scale: 1 });
+
+            introTextElements.forEach((element) => {
+              gsap.set(element, { opacity: 0 });
+            });
+
+            gsap.set(headerRef.current, { opacity: 1 });
+
+            gsap.set(titlesContainerRef.current, {
+              "--before-opacity": "1",
+              "--after-opacity": "1",
+            });
+
+            const titles = titlesRef.current;
+
+            if (!titles) return;
+
+            const switchProgress =
+              (progress - 0.25) / 0.7;
+
+            const startPosition = window.innerHeight;
+            const targetPosition = -titles.scrollHeight;
+            const currentY =
+              startPosition -
+              switchProgress *
+                (startPosition - targetPosition);
+
+            gsap.set(titles, { y: currentY });
+
+            imageElements.forEach((image, index) => {
+              const imageProgress = getImgProgressState(
+                index,
+                switchProgress
+              );
+
+              if (
+                imageProgress < 0 ||
+                imageProgress > 1
+              ) {
+                gsap.set(image, { opacity: 0 });
+
+                return;
+              }
+
+              const position =
+                getBezierPosition(imageProgress);
+
+              gsap.set(image, {
+                x: position.x - 100,
+                y: position.y - 75,
+                opacity: 1,
+              });
+            });
+
+            /* Deteksi judul terdekat dari center viewport */
+
+            let closestIndex = 0;
+            let closestDistance = Infinity;
+
+            titleElements.forEach((title, index) => {
+              if (!title) return;
+
+              const rect =
+                title.getBoundingClientRect();
+
+              const distance = Math.abs(
+                rect.top +
+                  rect.height / 2 -
+                  window.innerHeight / 2
+              );
+
+              if (distance < closestDistance) {
+                closestDistance = distance;
+                closestIndex = index;
+              }
+            });
+
+            if (closestIndex !== currentActiveIndex) {
+              currentActiveIndex = closestIndex;
+              setActiveIndex(closestIndex);
+            }
+          } else {
+            /* PHASE 4 — exit sebelum pin lepas */
+
+            gsap.set(headerRef.current, { opacity: 0 });
+
+            gsap.set(titlesContainerRef.current, {
+              "--before-opacity": "0",
+              "--after-opacity": "0",
+            });
+          }
+        },
+      });
+    }, rootRef);
+
+    document.fonts.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelled = true;
+      setActiveIndex(0);
+      ctx.revert();
+    };
   }, []);
 
   return (
     <section
-      ref={sectionRef}
+      ref={rootRef}
       id="tech-stack"
-      className="
-        relative
-        min-h-screen
-        overflow-hidden
-        bg-transparent
-        py-28
-      "
+      className="spotlight"
     >
-      {/* =====================================================
-          BACKGROUND
-      ===================================================== */}
+      {/* =============================================
+          INTRO WORDS — split ke dua sisi
+      ============================================== */}
 
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="spotlight-intro-text-wrapper">
         <div
-          className="
-            absolute
-            left-1/2
-            top-1/2
-            h-[620px]
-            w-[620px]
-            -translate-x-1/2
-            -translate-y-1/2
-            rounded-full
-            bg-blue-600/[0.025]
-            blur-[70px]
-          "
-        />
+          ref={beneathRef}
+          className="spotlight-intro-text"
+        >
+          <p>Tech</p>
+        </div>
+
+        <div
+          ref={beyondRef}
+          className="spotlight-intro-text"
+        >
+          <p>Stack</p>
+        </div>
       </div>
 
-      {/* =====================================================
-          CONTENT
-      ===================================================== */}
+      {/* =============================================
+          FULL-BLEED BACKGROUND — panel putih
+      ============================================== */}
+
+      <div className="spotlight-bg" />
+
+      {/* =============================================
+          VIEWFINDER — kolom judul lewat diamond clip
+      ============================================== */}
 
       <div
-        className="
-          relative
-          z-40
-          mx-auto
-          max-w-[1550px]
-          px-6
-          lg:px-10
-        "
+        ref={titlesContainerRef}
+        className="spotlight-titles-container"
       >
-        {/* HEADER */}
-
-        <motion.div
-          className="mb-20 text-center"
-          initial={{ opacity: 0, y: 20 }}
-          animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.6 }}
-        >
-          <p
-            className="
-              mx-auto
-              mb-6
-              max-w-[700px]
-              text-xs
-              font-medium
-              uppercase
-              tracking-[0.35em]
-              text-white/40
-              sm:text-sm
-              md:text-base
-            "
-          >
-            The technologies, tools, and platforms that build my ecosystem.
-          </p>
-
-          <h2
-            className="
-              text-6xl
-              font-black
-              uppercase
-              leading-[0.95]
-              tracking-tight
-              sm:text-7xl
-              md:text-8xl
-              lg:text-[120px]
-              xl:text-[140px]
-            "
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg, #ffffff 0%, #bfe3ff 22%, #60a5fa 48%, #8b5cf6 72%, #d946ef 100%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              color: "transparent",
-            }}
-          >
-            Tech Stack
-          </h2>
-        </motion.div>
-
-        {/* ===================================================
-            SOLAR SYSTEMS
-        =================================================== */}
-
-        <div className="flex flex-col gap-16 lg:flex-row lg:gap-0">
-          <SolarSystem
-            title="PROGRAMMING & DATA"
-            subtitle="Building the system"
-            items={programmingStack}
-            variant="programming"
-            active={visible}
-            rotating={inView}
-          />
-
-          {/* Divider */}
-
-          <div
-            className="
-              hidden
-              w-px
-              self-stretch
-              bg-gradient-to-b
-              from-transparent
-              via-sky-400/25
-              to-transparent
-              lg:block
-            "
-          />
-
-          <SolarSystem
-            title="TRADING ECOSYSTEM"
-            subtitle="Analyzing the market"
-            items={tradingStack}
-            variant="trading"
-            active={visible}
-            rotating={inView}
-          />
+        <div ref={titlesRef} className="spotlight-titles">
+          {spotlightItems.map((item, index) => (
+            <h3
+              key={item.name}
+              ref={(element) => {
+                titleRefs.current[index] = element;
+              }}
+              style={{
+                opacity: index === activeIndex ? 1 : 0.25,
+              }}
+            >
+              {item.name}
+            </h3>
+          ))}
         </div>
+      </div>
+
+      {/* =============================================
+          MINICARDS — terbang lewat kanvas setengah kanan
+      ============================================== */}
+
+      <div className="spotlight-images">
+        {spotlightItems.map((item, index) => (
+          <div
+            key={item.name}
+            ref={(element) => {
+              imageRefs.current[index] = element;
+            }}
+            className="spotlight-img"
+          >
+            <img src={item.logo} alt="" loading="lazy" />
+
+            <span className="name">{item.name}</span>
+
+            <span className="desc">{item.desc}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* =============================================
+          HEADER LABEL
+      ============================================== */}
+
+      <div ref={headerRef} className="spotlight-header">
+        <p>Tech Stack</p>
       </div>
     </section>
   );

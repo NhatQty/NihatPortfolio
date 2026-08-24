@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Space_Grotesk, Inter } from "next/font/google";
 import Container from "@/lib/container";
+import FlowButton from "@/components/ui/FlowButton";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -61,7 +62,7 @@ export default function Hero() {
           -translate-x-1/2
           -translate-y-1/2
           rounded-full
-          bg-blue-600/[0.07]
+          bg-white/[0.05]
           blur-[110px]
         "
       />
@@ -102,7 +103,7 @@ export default function Hero() {
                 delay: 0.2,
                 duration: 0.5,
               }}
-              className={`${inter.className} mb-4 text-sm uppercase tracking-[0.5em] text-blue-500`}
+              className={`${inter.className} mb-4 text-sm uppercase tracking-[0.5em] text-emerald-500`}
             >
               Hello, I&apos;m
             </motion.p>
@@ -126,7 +127,7 @@ export default function Hero() {
               Muhammad
               <br />
 
-              <span className="text-blue-500">
+              <span className="text-emerald-500">
                 Nihat
               </span>
 
@@ -178,22 +179,10 @@ export default function Hero() {
               }}
               className={`${inter.className} mt-10 flex gap-5`}
             >
-              <button
-                className="
-                  rounded-full
-                  bg-blue-600
-                  px-7
-                  py-3
-                  font-semibold
-                  text-white
-                  transition-transform
-                  duration-300
-                  hover:-translate-y-1
-                  hover:bg-blue-500
-                "
-              >
-                View my work
-              </button>
+              <FlowButton
+                text="View my work"
+                variant="dark"
+              />
             </motion.div>
           </motion.div>
 
@@ -257,7 +246,7 @@ export default function Hero() {
                 h-[240px]
                 w-[240px]
                 rounded-full
-                bg-blue-500/[0.12]
+                bg-white/[0.06]
                 blur-[90px]
               "
             />
@@ -314,7 +303,7 @@ export default function Hero() {
                 duration: 0.7,
                 delay: 0.65,
               }}
-              className={`${spaceGrotesk.className} relative z-10 mt-2 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-6xl font-bold leading-none text-transparent md:text-8xl`}
+              className={`${spaceGrotesk.className} relative z-10 mt-2 bg-gradient-to-r from-white to-zinc-500 bg-clip-text text-6xl font-bold leading-none text-transparent md:text-8xl`}
             >
               DATA
             </motion.h2>
@@ -384,7 +373,7 @@ export default function Hero() {
             h-px
             origin-left
             bg-gradient-to-r
-            from-blue-500
+            from-emerald-500/70
             via-zinc-700
             to-transparent
           "
@@ -427,7 +416,7 @@ export default function Hero() {
                 h-2
                 w-2
                 rounded-full
-                bg-blue-500
+                bg-emerald-500
               "
             />
           </div>

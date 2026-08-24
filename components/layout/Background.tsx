@@ -1,7 +1,7 @@
 export default function Background() {
   return (
     <div className="pointer-events-none fixed inset-0 -z-40 overflow-hidden">
-      {/* Soft blue ambient glow */}
+      {/* Soft monochrome ambient glow */}
       <div
         className="
           absolute
@@ -11,7 +11,7 @@ export default function Background() {
           w-[420px]
           -translate-x-1/2
           rounded-full
-          bg-blue-500/[0.07]
+          bg-white/[0.05]
           blur-[100px]
         "
       />
@@ -25,7 +25,7 @@ export default function Background() {
           h-[320px]
           w-[320px]
           rounded-full
-          bg-indigo-500/[0.025]
+          bg-white/[0.02]
           blur-[90px]
         "
       />

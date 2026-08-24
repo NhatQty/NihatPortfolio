@@ -1,303 +1,294 @@
 "use client";
 
 import React from "react";
-import {
-  Mail,
-  Phone,
-} from "lucide-react";
 
-import {
-  FooterBackgroundGradient,
-  TextHoverEffect,
-} from "@/components/ui/hoover";
+import FlowButton from "@/components/ui/FlowButton";
+
+const socials = [
+  {
+    label: "GitHub",
+    href: "https://github.com/",
+    slug: "github",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    slug: "linkedin",
+  },
+  {
+    label: "Telegram",
+    href: "https://t.me/",
+    slug: "telegram",
+  },
+  {
+    label: "Instagram",
+    href: "https://instagram.com/nhat.uiel",
+    slug: "instagram",
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/6281337488085",
+    slug: "whatsapp",
+  },
+];
+
+/*
+ * Footer bergaya "Footer 2" (React Bits Pro): layout centered,
+ * curved SVG overlays sebagai motif lengkung, social icons,
+ * dan image background yang di-redupkan.
+ */
 
 function Footer() {
-  const footerLinks = [
-    {
-      title: "About Me",
-      links: [
-        {
-          label: "LinkedIn",
-          href: "https://www.linkedin.com/",
-        },
-        {
-          label: "GitHub",
-          href: "https://github.com/",
-        },
-        {
-          label: "Telegram",
-          href: "https://t.me/",
-        },
-      ],
-    },
-  ];
-
-  const contactInfo = [
-    {
-      icon: (
-        <span className="text-[#3ca2fa] text-sm font-bold">
-          IG
-        </span>
-      ),
-      text: "@nhat.uiel",
-      href: "https://instagram.com/nhat.uiel",
-    },
-    {
-      icon: (
-        <Mail
-          size={18}
-          className="text-[#3ca2fa]"
-        />
-      ),
-      text: "nihatulil@gmail.com",
-      href: "mailto:nihatulil@gmail.com",
-    },
-    {
-      icon: (
-        <Phone
-          size={18}
-          className="text-[#3ca2fa]"
-        />
-      ),
-      text: "+62 813 3748 8085",
-      href: "https://wa.me/6281337488085",
-    },
-  ];
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <footer
       id="contact"
       className="
         relative
-        m-8
-        h-fit
         overflow-hidden
-        rounded-3xl
-        bg-[#0F0F11]/10
+        border-t
+        border-white/10
+        bg-black
       "
     >
+      {/* =====================================================
+          IMAGE BACKGROUND
+      ===================================================== */}
+
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <img
+          src="/projects/portfolio.svg"
+          alt=""
+          className="
+            h-full
+            w-full
+            object-cover
+            opacity-[0.14]
+            grayscale
+          "
+        />
+
+        <div
+          className="
+            absolute
+            inset-0
+            bg-gradient-to-b
+            from-black
+            via-black/30
+            to-black
+          "
+        />
+      </div>
+
+
+      {/* =====================================================
+          CURVED SVG OVERLAYS
+      ===================================================== */}
+
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="none"
+        fill="none"
+        className="
+          pointer-events-none
+          absolute
+          left-1/2
+          top-1/2
+          h-[420px]
+          w-[160%]
+          -translate-x-1/2
+          -translate-y-1/2
+        "
+      >
+        <path
+          d="M-100 250 Q 720 -50 1540 250"
+          stroke="rgba(255,255,255,0.07)"
+          vectorEffect="non-scaling-stroke"
+        />
+
+        <path
+          d="M-100 290 Q 720 0 1540 290"
+          stroke="rgba(52,211,153,0.18)"
+          vectorEffect="non-scaling-stroke"
+        />
+
+        <path
+          d="M-100 330 Q 720 40 1540 330"
+          stroke="rgba(255,255,255,0.04)"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+
+
       {/* =====================================================
           MAIN CONTENT
       ===================================================== */}
 
-      <div className="relative z-40 mx-auto max-w-7xl p-14">
+      <div
+        className="
+          relative
+          z-10
+          mx-auto
+          flex
+          max-w-3xl
+          flex-col
+          items-center
+          px-6
+          pb-16
+          pt-24
+          text-center
+          md:pb-20
+          md:pt-32
+        "
+      >
 
-        <div
+        {/* BRAND */}
+
+        <span className="flex items-center gap-2 text-lg font-bold text-white">
+          <span className="text-emerald-400">✦</span>
+          Nihat
+        </span>
+
+
+        {/* EMAIL CTA */}
+
+        <p
           className="
-            grid
-            grid-cols-1
-            gap-12
-            pb-12
-            md:grid-cols-2
-            md:gap-8
-            lg:grid-cols-3
-            lg:gap-16
+            mt-12
+            text-[11px]
+            font-medium
+            uppercase
+            tracking-[0.35em]
+            text-emerald-400
           "
         >
+          Get in Touch
+        </p>
 
-          {/* =================================================
-              BRAND
-          ================================================= */}
+        <a
+          href="mailto:nihatulil@gmail.com"
+          className="
+            mt-5
+            break-all
+            text-4xl
+            font-semibold
+            tracking-tight
+            text-white
+            transition-colors
+            duration-300
+            hover:text-emerald-400
+            md:text-6xl
+          "
+        >
+          nihatulil@gmail.com
+        </a>
 
-          <div className="flex flex-col space-y-4">
-
-            <div className="flex items-center space-x-2">
-
-              <span className="text-[#3ca2fa] text-3xl font-extrabold">
-                ✦
-              </span>
-
-              <span className="text-3xl font-bold text-white">
-                Nihat
-              </span>
-
-            </div>
-
-            <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
-              Data Science student exploring data,
-              quantitative trading, programming, and
-              modern technology.
-            </p>
-
-          </div>
+        <p
+          className="
+            mt-6
+            max-w-md
+            text-sm
+            leading-relaxed
+            text-zinc-400
+          "
+        >
+          Data Science student exploring data, quantitative
+          trading, programming, and modern technology.
+        </p>
 
 
-          {/* =================================================
-              ABOUT ME
-          ================================================= */}
+        {/* SOCIAL ICONS */}
 
-          {footerLinks.map((section) => (
-            <div key={section.title}>
-
-              <h4 className="mb-6 text-lg font-semibold text-white">
-                {section.title}
-              </h4>
-
-              <ul className="space-y-3">
-
-                {section.links.map((link) => (
-                  <li key={link.label}>
-
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="
-                        text-sm
-                        text-zinc-400
-                        transition-colors
-                        hover:text-[#3ca2fa]
-                      "
-                    >
-                      {link.label}
-                    </a>
-
-                  </li>
-                ))}
-
-              </ul>
-
-            </div>
+        <div className="mt-10 flex items-center gap-3">
+          {socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              className="
+                group
+                flex
+                h-11
+                w-11
+                items-center
+                justify-center
+                rounded-full
+                border
+                border-white/15
+                transition-colors
+                duration-300
+                hover:border-emerald-400/50
+                hover:bg-emerald-400/5
+              "
+            >
+              <span
+                aria-hidden
+                className="
+                  block
+                  h-[18px]
+                  w-[18px]
+                  bg-zinc-400
+                  transition-colors
+                  duration-300
+                  group-hover:bg-emerald-400
+                "
+                style={
+                  {
+                    maskImage: `url(https://cdn.simpleicons.org/${social.slug})`,
+                    maskRepeat: "no-repeat",
+                    maskPosition: "center",
+                    maskSize: "contain",
+                    WebkitMaskImage: `url(https://cdn.simpleicons.org/${social.slug})`,
+                    WebkitMaskRepeat: "no-repeat",
+                    WebkitMaskPosition: "center",
+                    WebkitMaskSize: "contain",
+                  } as React.CSSProperties
+                }
+              />
+            </a>
           ))}
-
-
-          {/* =================================================
-              CONTACT ME
-          ================================================= */}
-
-          <div>
-
-            <h4 className="mb-6 text-lg font-semibold text-white">
-              Contact Me
-            </h4>
-
-            <ul className="space-y-4">
-
-              {contactInfo.map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-center space-x-3"
-                >
-
-                  {item.icon}
-
-                  <a
-                    href={item.href}
-                    target={
-                      item.href.startsWith("mailto:")
-                        ? undefined
-                        : "_blank"
-                    }
-                    rel={
-                      item.href.startsWith("mailto:")
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    className="
-                      text-sm
-                      text-zinc-400
-                      transition-colors
-                      hover:text-[#3ca2fa]
-                    "
-                  >
-                    {item.text}
-                  </a>
-
-                </li>
-              ))}
-
-            </ul>
-
-          </div>
-
         </div>
 
 
-        {/* =====================================================
-            DIVIDER
-        ===================================================== */}
-
-        <hr className="my-8 border-t border-gray-700" />
-
-
-        {/* =====================================================
-            FOOTER BOTTOM
-        ===================================================== */}
+        {/* BOTTOM BAR */}
 
         <div
           className="
+            mt-20
             flex
+            w-full
             flex-col
             items-center
             justify-between
-            space-y-4
-            text-sm
+            gap-6
+            border-t
+            border-white/10
+            pt-8
             md:flex-row
-            md:space-y-0
           "
         >
 
-          <div className="flex items-center gap-6 text-zinc-500">
-
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#3ca2fa]"
-            >
-              LinkedIn
-            </a>
-
-            <a
-              href="https://github.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#3ca2fa]"
-            >
-              GitHub
-            </a>
-
-            <a
-              href="https://t.me/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-[#3ca2fa]"
-            >
-              Telegram
-            </a>
-
-          </div>
-
-
-          <p className="text-center text-zinc-500 md:text-left">
-            © {new Date().getFullYear()} Muhammad Nihat Ulil Amri.
-            All rights reserved.
+          <p className="text-xs text-zinc-500">
+            © {new Date().getFullYear()} Muhammad Nihat Ulil
+            Amri. All rights reserved.
           </p>
+
+          <FlowButton
+            variant="dark"
+            size="sm"
+            text="Back to Top"
+            onClick={scrollToTop}
+          />
 
         </div>
 
       </div>
-
-
-      {/* =====================================================
-          TEXT HOVER EFFECT
-      ===================================================== */}
-
-      <div className="relative z-40 hidden h-[30rem] -mb-36 -mt-52 lg:flex">
-
-        <TextHoverEffect
-          text="Nihat"
-          className="z-50"
-        />
-
-      </div>
-
-
-      {/* =====================================================
-          BACKGROUND
-      ===================================================== */}
-
-      <FooterBackgroundGradient />
 
     </footer>
   );

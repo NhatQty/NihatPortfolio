@@ -1,0 +1,600 @@
+/* =========================================================
+   STUDIO SCENE — wall, desk, MacBook
+   Semua selector di-scope supaya tidak bocor global.
+   ========================================================= */
+
+/* hitam solid di balik scene: semua tepi section
+   menyatu dengan area gelap di sekitarnya */
+.studio {
+  background: #000000;
+}
+
+/* ---------------- WALL ---------------- */
+
+.studio-wall {
+  position: absolute;
+  inset: 0;
+  background-color: #ffffff;
+  background-image: radial-gradient(
+    120% 95% at 50% 28%,
+    #ffffff 0%,
+    #fbfbfb 55%,
+    #f1f1f1 100%
+  );
+  /* promosikan ke layer sendiri agar tidak repaint saat scroll */
+  transform: translateZ(0);
+}
+
+/* tekstur dinding yang sangat halus */
+.studio-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.045;
+
+  /*
+   * Tanpa mix-blend-mode — blend pada area full-viewport
+   * memaksa komposit ulang tiap frame dan bikin patah-patah.
+   */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* vignette lembut di tepi — netral, nyaris tak terlihat
+   supaya dinding menyatu dengan panel putih Tech Stack */
+.studio-wall::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------------- DESK ---------------- */
+
+.studio-desk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 27%;
+  z-index: 1;
+  transform: translateZ(0);
+}
+
+.studio-desk-top {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  right: -2%;
+  height: 60%;
+  background: linear-gradient(#ffffff 0%, #f5f5f5 70%, #ececec 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* garis pertemuan dinding & meja */
+.studio-desk-top::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.studio-desk-front {
+  position: absolute;
+  top: 60%;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    #ebebeb 0%,
+    #e2e2e2 60%,
+    #d5d5d5 100%
+  );
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+/* ---------------- MACBOOK STAGE ---------------- */
+
+.mac-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 25%;
+  transform: translateX(-50%);
+
+  /*
+   * DI ATAS curved band: band putih (z-2) adalah latar
+   * lantai yang melengkung ke hitam, laptop berdiri
+   * di depannya — keyboard tidak pernah tertutup band.
+   */
+  z-index: 3;
+  perspective: 2400px;
+  perspective-origin: 50% 25%;
+}
+
+/*
+ * .mac-fit  -> hanya untuk skala responsive (media query)
+ * .mac-scale -> milik GSAP (scale/y saat scroll)
+ * Dipisah supaya inline transform GSAP tidak menimpa
+ * skala responsive di layar kecil.
+ */
+.mac-fit {
+  transform-origin: 50% 100%;
+}
+
+/*
+ * .mac-scale dianimasikan GSAP tiap frame — wajib
+ * jadi layer GPU sendiri supaya subtree laptop
+ * tidak di-rasterize ulang selama scaling.
+ */
+.mac-scale {
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.macbook {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(9deg);
+  backface-visibility: hidden;
+}
+
+/* ---------------- LID ---------------- */
+
+.mac-lid {
+  position: relative;
+  width: 700px;
+  height: 458px;
+  margin: 0 auto;
+  border-radius: 24px 24px 10px 10px;
+  background: linear-gradient(165deg, #232327 0%, #101013 40%, #0b0b0d 100%);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.09),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.6),
+    0 60px 90px -30px rgba(35, 32, 27, 0.45);
+}
+
+.mac-bezel {
+  position: absolute;
+  inset: 7px;
+  border-radius: 18px 18px 6px 6px;
+  background: #000;
+  padding: 20px 16px 16px;
+}
+
+.mac-camera {
+  position: absolute;
+  top: 7.5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #10141c;
+  box-shadow:
+    inset 0 0 1.5px rgba(90, 130, 200, 0.7),
+    0 0 1.5px rgba(70, 110, 190, 0.35);
+}
+
+.mac-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #ffffff;
+  isolation: isolate;
+}
+
+/* refleksi cahaya jendela di kaca */
+.mac-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.055) 46%,
+      rgba(255, 255, 255, 0.02) 52%,
+      transparent 60%
+    ),
+    radial-gradient(
+      90% 40% at 50% -10%,
+      rgba(255, 255, 255, 0.05),
+      transparent 70%
+    );
+}
+
+/* selimut gelap yang terangkat saat layar menyala */
+.ms-dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  background: #050506;
+}
+
+/* noise + sheen sangat subtle pada layar */
+.mac-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.mac-hinge {
+  width: 94%;
+  height: 9px;
+  margin: 0 auto;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(#0a0a0c, #17171a);
+  box-shadow: 0 3px 5px rgba(30, 28, 24, 0.35);
+}
+
+/* ---------------- BASE ---------------- */
+
+/*
+ * Deck di-rotateX(75deg) dari tepi atasnya (engsel).
+ * Angle yang lebih landai dari edge-on membuat permukaan
+ * keyboard lebih terlihat. Karena transform tidak mengubah
+ * layout, deck dibuat ABSOLUTE supaya tinggi .mac-base hanya
+ * setinggi proyeksi visualnya — laptop benar-benar "duduk" di meja.
+ */
+.mac-base {
+  position: relative;
+  width: 744px;
+  height: 97px;
+  margin: -1px auto 0;
+  transform-style: preserve-3d;
+}
+
+.mac-deck {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 480px;
+  border-radius: 10px 10px 18px 18px;
+  background: linear-gradient(180deg, #1d1d21 0%, #141417 55%, #111114 100%);
+  border-bottom: 7px solid #0a0a0c;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -14px 26px rgba(0, 0, 0, 0.5),
+    0 34px 54px -20px rgba(30, 28, 24, 0.5);
+  transform-origin: top center;
+  transform: rotateX(75deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 44px 30px;
+  gap: 30px;
+}
+
+.mac-trackpad {
+  width: 260px;
+  height: 150px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #16161a, #121215);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* contact shadow di meja */
+.mac-contact-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%) translateZ(0);
+  width: 940px;
+  height: 64px;
+  border-radius: 999px;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 0, 0, 0.34),
+    rgba(0, 0, 0, 0.1) 60%,
+    transparent
+  );
+  filter: blur(10px);
+}
+
+/* ---------------- KEYBOARD ---------------- */
+
+/*
+ * Keyboard well: cekungan gelap yang menampung barisan
+ * tombol — ciri khas unibody MacBook. Di kiri-kanannya
+ * ada speaker grille berupa titik-titik halus.
+ */
+.mac-kb-zone {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+
+.mac-speaker {
+  flex: 1;
+  border-radius: 8px;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.09) 1px,
+    transparent 1.3px
+  );
+  background-size: 7px 7px;
+}
+
+.mac-kb {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #0c0c0f, #08080a);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.045),
+    inset 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.mac-kb-row {
+  display: flex;
+  gap: 6px;
+}
+
+/* function row — setengah tinggi baris biasa */
+.mac-kb-row-fn .mac-key {
+  height: 16px;
+}
+
+/*
+ * Satu shadow inset saja + border-bottom — puluhan key
+ * dengan box-shadow berlapis membuat paint mahal saat
+ * laptop discroll.
+ */
+.mac-key {
+  flex-basis: 0;
+  min-width: 0;
+  height: 27px;
+  border-radius: 5px;
+
+  background: linear-gradient(
+    180deg,
+    #17171b,
+    #0d0d10
+  );
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+}
+
+/* cluster panah inverted-T: atas kosong-kiri/kanan,
+   bawah penuh left/up/down/right */
+.mac-kb-arrows {
+  flex-grow: 3.15;
+  flex-basis: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 5px;
+}
+
+.mac-arrow {
+  height: auto;
+}
+
+.mac-arrow-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mac-arrow-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.mac-arrow-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.mac-arrow-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* =========================================================
+   SCREEN INTERFACE
+   ========================================================= */
+
+.ms-root {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 26px 20px;
+  color: #18181b;
+  font-family: var(--font-geist-sans), sans-serif;
+  user-select: none;
+}
+
+.ms-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(24, 24, 27, 0.55);
+}
+
+.ms-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  cursor: pointer;
+}
+
+.ms-title {
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+  color: #71717a;
+}
+
+/*
+ * CTA di bawah judul "my project" memakai komponen
+ * FlowButton (components/ui/FlowButton.tsx). Class
+ * .ms-enter dipertahankan HANYA sebagai hook GSAP
+ * (timeline ProjectHero menganimasikan opacity/y).
+ */
+
+.ms-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(24, 24, 27, 0.55);
+}
+
+/* =========================================================
+   CURVED TRANSITION — white curved band ke area hitam
+   =========================================================
+
+   Kotak transisi, svg divider, dan loop teks memakai
+   sistem koordinat yang sama: viewBox selebar 1440 dengan
+   tinggi = bandHeight dari ProjectHero (300 desktop /
+   220 mobile). Aspect-ratio kotak dipasang inline di JSX
+   supaya selalu sinkron dgn viewBox.
+
+   Teks    : baseline M-100,B Q720,B+C 1540,B
+             (desktop B=60 C=240 -> turun 120u di tengah)
+   Divider : kurva yang sama digeser +14u (gap konstan),
+             lalu ditutup ke atas menjadi shape putih.
+   Karena kotak & viewBox identik, jarak teks ke tepi
+   putih konstan di semua ukuran layar.
+*/
+
+.projects-transition {
+  position: absolute;
+  left: 0;
+  right: 0;
+
+  /* overlap 1px mencegah hairline seam di dasar section */
+  bottom: -1px;
+
+  /*
+   * z-2: di atas desk (z-1), di BAWAH mac-stage (z-3) —
+   * band putih melengkung jadi latar belakang laptop,
+   * bukan menutupi keyboard.
+   */
+  z-index: 2;
+}
+
+.projects-blackbase {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  pointer-events: none;
+}
+
+.projects-divider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.projects-loop {
+  position: absolute;
+  inset: 0;
+}
+
+/* override ukuran default loop (aspect 100/12) agar
+   mengisi kotak transisi penuh — koordinatnya jadi sama
+   persis dengan divider */
+.projects-loop .curved-loop-jacket,
+.projects-loop .curved-loop-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.projects-loop .curved-loop-svg {
+  aspect-ratio: auto;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .mac-fit {
+    transform: scale(0.82);
+  }
+}
+
+@media (max-width: 900px) {
+  .mac-fit {
+    transform: scale(0.66);
+  }
+
+  .mac-deck {
+    padding: 26px 30px 20px;
+    gap: 18px;
+  }
+
+  .mac-trackpad {
+    width: 200px;
+    height: 104px;
+  }
+}
+
+@media (max-width: 600px) {
+  .mac-fit {
+    transform: scale(0.47);
+  }
+
+  /* sederhanakan detail keyboard, layar tetap focal */
+  .mac-key {
+    height: 22px;
+  }
+
+  .mac-deck {
+    padding: 18px 20px 14px;
+    gap: 12px;
+  }
+
+  .mac-trackpad {
+    width: 150px;
+    height: 76px;
+  }
+
+  .mac-contact-shadow {
+    width: 700px;
+  }
+}

@@ -1,0 +1,37 @@
+/*
+ * Jacket standar React Bits memakai min-height: 100vh
+ * (untuk hero penuh). Di portfolio ini CurvedLoop dipakai
+ * sebagai banner melengkung di bawah MacBook, jadi
+ * tingginya mengikuti konten saja.
+ */
+
+.curved-loop-jacket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  /*
+   * Biarkan scroll vertikal (Lenis) tetap jalan di mobile,
+   * sementara drag horizontal untuk marquee tetap hidup.
+   */
+  touch-action: pan-y;
+}
+
+.curved-loop-svg {
+  user-select: none;
+  width: 100%;
+  aspect-ratio: 100 / 12;
+  overflow: visible;
+  display: block;
+
+  /* teks gelap — dipasang di atas dinding/meja putih */
+  font-size: clamp(34px, 5vw, 64px);
+  fill: #18181b;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+
+  -moz-user-select: none;
+  -webkit-user-select: none;
+}

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowUpRight,
   BarChart3,
   Brain,
@@ -20,6 +19,7 @@ import {
 
 import Container from "@/lib/container";
 import Reveal from "@/components/animations/Reveal";
+import FlowButton from "@/components/ui/FlowButton";
 
 const indicators = [
   {
@@ -97,42 +97,11 @@ export default function StrategyDevelopmentPage() {
         ====================================================== */}
 
         <div className="pt-10">
-          <button
-            type="button"
+          <FlowButton
+            text="Back to Trading Lab"
+            variant="dark"
             onClick={handleBack}
-            className="
-              group
-              inline-flex
-              items-center
-              gap-2
-              rounded-full
-              border
-              border-zinc-700
-              bg-zinc-900/80
-              px-5
-              py-3
-              text-sm
-              font-medium
-              text-zinc-300
-              transition-all
-              duration-300
-              hover:border-blue-500/50
-              hover:bg-blue-500/10
-              hover:text-white
-            "
-          >
-            <ArrowLeft
-              className="
-                h-4
-                w-4
-                transition-transform
-                duration-300
-                group-hover:-translate-x-1
-              "
-            />
-
-            Back to Trading Lab
-          </button>
+          />
         </div>
 
         {/* =====================================================
@@ -150,7 +119,7 @@ export default function StrategyDevelopmentPage() {
                 h-96
                 w-96
                 rounded-full
-                bg-blue-500/[0.06]
+                bg-emerald-500/[0.06]
                 blur-[120px]
               "
             />
@@ -166,11 +135,11 @@ export default function StrategyDevelopmentPage() {
                     justify-center
                     rounded-xl
                     border
-                    border-blue-500/20
-                    bg-blue-500/[0.06]
+                    border-emerald-500/20
+                    bg-emerald-500/[0.06]
                   "
                 >
-                  <Brain className="h-5 w-5 text-blue-400" />
+                  <Brain className="h-5 w-5 text-emerald-400" />
                 </div>
 
                 <p
@@ -179,7 +148,7 @@ export default function StrategyDevelopmentPage() {
                     font-bold
                     uppercase
                     tracking-[0.35em]
-                    text-blue-500
+                    text-emerald-500
                   "
                 >
                   Trading Lab / Strategy Development
@@ -222,12 +191,12 @@ export default function StrategyDevelopmentPage() {
                   className="
                     rounded-full
                     border
-                    border-emerald-500/20
-                    bg-emerald-500/[0.05]
+                    border-green-500/20
+                    bg-green-500/[0.05]
                     px-4
                     py-2
                     text-sm
-                    text-emerald-400
+                    text-green-400
                   "
                 >
                   ● In Progress
@@ -282,7 +251,7 @@ export default function StrategyDevelopmentPage() {
               "
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                   01 / The Concept
                 </p>
 
@@ -335,7 +304,7 @@ export default function StrategyDevelopmentPage() {
                           p-4
                         "
                       >
-                        <span className="text-xs font-bold text-blue-500">
+                        <span className="text-xs font-bold text-emerald-500">
                           {number}
                         </span>
 
@@ -366,7 +335,7 @@ export default function StrategyDevelopmentPage() {
         <Reveal>
           <section className="mt-32">
             <div className="mb-12 max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                 02 / From Research to Rules
               </p>
 
@@ -429,7 +398,7 @@ export default function StrategyDevelopmentPage() {
                         bg-zinc-900
                       "
                     >
-                      <Icon className="h-5 w-5 text-blue-400" />
+                      <Icon className="h-5 w-5 text-emerald-400" />
                     </div>
 
                     <p className="mt-7 text-xs font-bold uppercase tracking-[0.25em] text-zinc-600">
@@ -440,7 +409,7 @@ export default function StrategyDevelopmentPage() {
                       {item.title}
                     </h3>
 
-                    <p className="mt-3 text-blue-400">{item.question}</p>
+                    <p className="mt-3 text-emerald-400">{item.question}</p>
 
                     <p className="mt-4 leading-7 text-zinc-500">
                       {item.description}
@@ -459,7 +428,7 @@ export default function StrategyDevelopmentPage() {
         <Reveal>
           <section className="mt-32">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                 03 / Analysis Layer
               </p>
 
@@ -488,7 +457,7 @@ export default function StrategyDevelopmentPage() {
                     transition-all
                     duration-300
                     hover:-translate-y-1
-                    hover:border-blue-500/30
+                    hover:border-emerald-500/30
                   "
                 >
                   <div className="flex items-center justify-between">
@@ -496,14 +465,14 @@ export default function StrategyDevelopmentPage() {
                       0{index + 1}
                     </span>
 
-                    <CircleDot className="h-4 w-4 text-blue-500" />
+                    <CircleDot className="h-4 w-4 text-emerald-500" />
                   </div>
 
                   <h3 className="mt-8 text-2xl font-semibold">
                     {indicator.name}
                   </h3>
 
-                  <p className="mt-2 text-sm text-blue-400">
+                  <p className="mt-2 text-sm text-emerald-400">
                     {indicator.role}
                   </p>
 
@@ -531,7 +500,7 @@ export default function StrategyDevelopmentPage() {
               "
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                   04 / Signal Confirmation
                 </p>
 
@@ -550,13 +519,13 @@ export default function StrategyDevelopmentPage() {
                     mt-8
                     rounded-2xl
                     border
-                    border-blue-500/10
-                    bg-blue-500/[0.03]
+                    border-emerald-500/10
+                    bg-emerald-500/[0.03]
                     p-5
                   "
                 >
                   <p className="text-sm leading-7 text-zinc-400">
-                    <span className="font-semibold text-blue-400">
+                    <span className="font-semibold text-emerald-400">
                       Research principle:
                     </span>{" "}
                     the confirmation threshold is a parameter to be tested,
@@ -587,8 +556,8 @@ export default function StrategyDevelopmentPage() {
                       className="
                         rounded-2xl
                         border
-                        border-emerald-500/10
-                        bg-emerald-500/[0.03]
+                        border-green-500/10
+                        bg-green-500/[0.03]
                         p-5
                         text-center
                       "
@@ -603,16 +572,16 @@ export default function StrategyDevelopmentPage() {
                           justify-center
                           rounded-full
                           border
-                          border-emerald-500/20
-                          bg-emerald-500/10
+                          border-green-500/20
+                          bg-green-500/10
                         "
                       >
-                        <Check className="h-5 w-5 text-emerald-400" />
+                        <Check className="h-5 w-5 text-green-400" />
                       </div>
 
                       <p className="mt-4 text-sm font-semibold">{name}</p>
 
-                      <p className="mt-2 text-[10px] font-bold tracking-[0.2em] text-emerald-400">
+                      <p className="mt-2 text-[10px] font-bold tracking-[0.2em] text-green-400">
                         {signal}
                       </p>
                     </div>
@@ -627,8 +596,8 @@ export default function StrategyDevelopmentPage() {
                   className="
                     rounded-2xl
                     border
-                    border-blue-500/20
-                    bg-blue-500/[0.04]
+                    border-emerald-500/20
+                    bg-emerald-500/[0.04]
                     p-6
                     text-center
                   "
@@ -637,7 +606,7 @@ export default function StrategyDevelopmentPage() {
                     Confirmation
                   </p>
 
-                  <p className="mt-3 text-4xl font-bold text-blue-400">
+                  <p className="mt-3 text-4xl font-bold text-emerald-400">
                     3 / 3
                   </p>
 
@@ -653,12 +622,12 @@ export default function StrategyDevelopmentPage() {
                       gap-2
                       rounded-full
                       border
-                      border-blue-500/20
-                      bg-blue-500/10
+                      border-emerald-500/20
+                      bg-emerald-500/10
                       px-4
                       py-2
                       text-sm
-                      text-blue-400
+                      text-emerald-400
                     "
                   >
                     <TrendingUp className="h-4 w-4" />
@@ -677,7 +646,7 @@ export default function StrategyDevelopmentPage() {
         <Reveal>
           <section className="mt-32">
             <div className="mb-12 max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                 05 / Directional Logic
               </p>
 
@@ -691,13 +660,13 @@ export default function StrategyDevelopmentPage() {
                 className="
                   rounded-3xl
                   border
-                  border-emerald-500/10
-                  bg-emerald-500/[0.02]
+                  border-green-500/10
+                  bg-green-500/[0.02]
                   p-7
                 "
               >
                 <div className="flex items-center gap-3">
-                  <TrendingUp className="h-5 w-5 text-emerald-400" />
+                  <TrendingUp className="h-5 w-5 text-green-400" />
 
                   <h3 className="text-xl font-semibold">
                     Long Candidate
@@ -725,12 +694,12 @@ export default function StrategyDevelopmentPage() {
                     >
                       <span className="text-sm text-zinc-400">{item}</span>
 
-                      <Check className="h-4 w-4 text-emerald-400" />
+                      <Check className="h-4 w-4 text-green-400" />
                     </div>
                   ))}
                 </div>
 
-                <div className="mt-6 rounded-xl border border-emerald-500/10 bg-emerald-500/[0.03] p-4">
+                <div className="mt-6 rounded-xl border border-green-500/10 bg-green-500/[0.03] p-4">
                   <p className="text-sm leading-6 text-zinc-500">
                     Multiple bullish observations align to create a potential
                     long setup.
@@ -807,7 +776,7 @@ export default function StrategyDevelopmentPage() {
               "
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                   06 / ATR Risk Engine
                 </p>
 
@@ -859,8 +828,8 @@ export default function StrategyDevelopmentPage() {
                         w-full
                         rounded-2xl
                         border
-                        border-emerald-500/10
-                        bg-emerald-500/[0.03]
+                        border-green-500/10
+                        bg-green-500/[0.03]
                         p-5
                         text-center
                       "
@@ -869,7 +838,7 @@ export default function StrategyDevelopmentPage() {
                         Take Profit
                       </p>
 
-                      <p className="mt-2 text-lg font-bold text-emerald-400">
+                      <p className="mt-2 text-lg font-bold text-green-400">
                         Entry + (ATR × TP Multiple)
                       </p>
                     </div>
@@ -883,8 +852,8 @@ export default function StrategyDevelopmentPage() {
                         w-full
                         rounded-2xl
                         border
-                        border-blue-500/20
-                        bg-blue-500/[0.04]
+                        border-emerald-500/20
+                        bg-emerald-500/[0.04]
                         p-5
                         text-center
                       "
@@ -945,9 +914,9 @@ export default function StrategyDevelopmentPage() {
               "
             >
               <div className="flex items-center gap-3">
-                <Target className="h-5 w-5 text-blue-400" />
+                <Target className="h-5 w-5 text-emerald-400" />
 
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                   Example Parameters
                 </p>
               </div>
@@ -1006,22 +975,22 @@ export default function StrategyDevelopmentPage() {
                   className="
                     rounded-2xl
                     border
-                    border-emerald-500/10
-                    bg-emerald-500/[0.02]
+                    border-green-500/10
+                    bg-green-500/[0.02]
                     p-6
                   "
                 >
                   <div className="flex items-center gap-3">
-                    <Target className="h-5 w-5 text-emerald-400" />
+                    <Target className="h-5 w-5 text-green-400" />
 
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
+                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-green-400">
                       Take Profit
                     </p>
                   </div>
 
                   <p className="mt-4 font-mono text-lg text-zinc-300">
                     100 + (2 × 3) ={" "}
-                    <span className="font-bold text-emerald-400">106</span>
+                    <span className="font-bold text-green-400">106</span>
                   </p>
                 </div>
               </div>
@@ -1042,7 +1011,7 @@ export default function StrategyDevelopmentPage() {
         <Reveal>
           <section className="mt-32">
             <div className="max-w-3xl">
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                 07 / Complete Strategy Flow
               </p>
 
@@ -1118,7 +1087,7 @@ export default function StrategyDevelopmentPage() {
                         bg-black
                         p-5
                         transition-colors
-                        hover:border-blue-500/20
+                        hover:border-emerald-500/20
                       "
                     >
                       <div
@@ -1135,7 +1104,7 @@ export default function StrategyDevelopmentPage() {
                           bg-zinc-900
                           text-xs
                           font-bold
-                          text-blue-400
+                          text-emerald-400
                         "
                       >
                         {String(index + 1).padStart(2, "0")}
@@ -1157,7 +1126,7 @@ export default function StrategyDevelopmentPage() {
                           shrink-0
                           text-zinc-800
                           transition-colors
-                          group-hover:text-blue-500
+                          group-hover:text-emerald-500
                         "
                       />
                     </div>
@@ -1186,7 +1155,7 @@ export default function StrategyDevelopmentPage() {
               "
             >
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                   08 / Development Status
                 </p>
 
@@ -1206,8 +1175,8 @@ export default function StrategyDevelopmentPage() {
                     mt-8
                     rounded-2xl
                     border
-                    border-blue-500/10
-                    bg-blue-500/[0.03]
+                    border-emerald-500/10
+                    bg-emerald-500/[0.03]
                     p-6
                   "
                 >
@@ -1261,17 +1230,17 @@ export default function StrategyDevelopmentPage() {
                             border
                             ${
                               complete
-                                ? "border-emerald-500/20 bg-emerald-500/10"
+                                ? "border-green-500/20 bg-green-500/10"
                                 : progress
-                                  ? "border-blue-500/20 bg-blue-500/10"
+                                  ? "border-emerald-500/20 bg-emerald-500/10"
                                   : "border-zinc-800 bg-zinc-900"
                             }
                           `}
                         >
                           {complete ? (
-                            <Check className="h-3.5 w-3.5 text-emerald-400" />
+                            <Check className="h-3.5 w-3.5 text-green-400" />
                           ) : progress ? (
-                            <CircleDot className="h-3.5 w-3.5 text-blue-400" />
+                            <CircleDot className="h-3.5 w-3.5 text-emerald-400" />
                           ) : (
                             <span className="h-1.5 w-1.5 rounded-full bg-zinc-700" />
                           )}
@@ -1292,9 +1261,9 @@ export default function StrategyDevelopmentPage() {
                                 tracking-wider
                                 ${
                                   complete
-                                    ? "bg-emerald-500/5 text-emerald-500"
+                                    ? "bg-green-500/5 text-green-500"
                                     : progress
-                                      ? "bg-blue-500/5 text-blue-400"
+                                      ? "bg-emerald-500/5 text-emerald-400"
                                       : "bg-zinc-900 text-zinc-600"
                                 }
                               `}
@@ -1337,7 +1306,7 @@ export default function StrategyDevelopmentPage() {
                 md:p-12
               "
             >
-              <p className="text-xs font-bold uppercase tracking-[0.3em] text-blue-500">
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-emerald-500">
                 Development Philosophy
               </p>
 
@@ -1399,7 +1368,7 @@ export default function StrategyDevelopmentPage() {
                 items-center
                 gap-2
                 transition-colors
-                hover:text-blue-400
+                hover:text-emerald-400
               "
             >
               Back to Trading Lab

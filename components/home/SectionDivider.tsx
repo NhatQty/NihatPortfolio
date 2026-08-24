@@ -27,7 +27,7 @@ export default function SectionDivider() {
           -translate-x-1/2
           -translate-y-1/2
           rounded-full
-          bg-cyan-400/[0.03]
+          bg-white/[0.03]
           blur-[45px]
         "
       />
@@ -73,9 +73,9 @@ function DividerText() {
       <span
         className="
           bg-gradient-to-r
-          from-cyan-300
+          from-zinc-500
           via-white
-          to-purple-400
+          to-zinc-500
           bg-clip-text
           text-sm
           font-semibold
@@ -91,7 +91,7 @@ function DividerText() {
         className="
           ml-8
           text-sm
-          text-cyan-300/80
+          text-emerald-500/70
           md:ml-12
           md:text-base
         "

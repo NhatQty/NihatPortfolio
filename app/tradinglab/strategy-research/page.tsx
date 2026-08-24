@@ -3,7 +3,6 @@
 import Link from "next/link";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
@@ -21,6 +20,8 @@ import {
   Gauge,
 } from "lucide-react";
 import { motion } from "framer-motion";
+
+import FlowButton from "@/components/ui/FlowButton";
 
 /* =========================================================
    TYPES
@@ -271,9 +272,9 @@ function PriceChart() {
         "
       />
 
-      <div className="absolute left-6 right-6 top-[54%] border-t border-dashed border-blue-500/70" />
+      <div className="absolute left-6 right-6 top-[54%] border-t border-dashed border-emerald-500/70" />
 
-      <div className="absolute left-6 top-[48%] rounded bg-blue-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-blue-400">
+      <div className="absolute left-6 top-[48%] rounded bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-emerald-400">
         VWAP
       </div>
 
@@ -288,7 +289,7 @@ function PriceChart() {
             <div
               className={`relative w-3 rounded-sm ${
                 candle.bullish
-                  ? "bg-emerald-400/70"
+                  ? "bg-green-400/70"
                   : "bg-red-400/70"
               } ${candle.height}`}
             />
@@ -334,7 +335,7 @@ function ZScoreVisual() {
           fill="none"
           stroke="currentColor"
           strokeWidth="3"
-          className="text-blue-500"
+          className="text-emerald-500"
         />
       </svg>
 
@@ -391,7 +392,7 @@ function StandardDeviationVisual() {
           stroke="currentColor"
           strokeWidth="2"
           strokeDasharray="7 7"
-          className="text-blue-500"
+          className="text-emerald-500"
         />
 
         <path
@@ -408,7 +409,7 @@ function StandardDeviationVisual() {
       </div>
 
       <div className="absolute bottom-5 right-6 flex items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-zinc-700">
-        <span className="h-px w-5 bg-blue-500" />
+        <span className="h-px w-5 bg-emerald-500" />
         PRICE DISPERSION
       </div>
     </div>
@@ -431,13 +432,13 @@ function ATRVisual() {
       />
 
       {/* Entry line */}
-      <div className="absolute left-8 right-8 top-[52%] border-t border-dashed border-blue-500/70" />
+      <div className="absolute left-8 right-8 top-[52%] border-t border-dashed border-emerald-500/70" />
 
       {/* Stop Loss */}
       <div className="absolute left-8 right-8 top-[76%] border-t border-dashed border-red-500/50" />
 
       {/* Take Profit */}
-      <div className="absolute left-8 right-8 top-[25%] border-t border-dashed border-emerald-500/50" />
+      <div className="absolute left-8 right-8 top-[25%] border-t border-dashed border-green-500/50" />
 
       {/* Price line */}
       <svg
@@ -455,11 +456,11 @@ function ATRVisual() {
       </svg>
 
       {/* Labels */}
-      <div className="absolute right-8 top-[20%] rounded bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-emerald-400">
+      <div className="absolute right-8 top-[20%] rounded bg-green-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-green-400">
         TAKE PROFIT
       </div>
 
-      <div className="absolute right-8 top-[47%] rounded bg-blue-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-blue-400">
+      <div className="absolute right-8 top-[47%] rounded bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.15em] text-emerald-400">
         ENTRY
       </div>
 
@@ -510,8 +511,8 @@ function SignalModel() {
           </p>
         </div>
 
-        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-blue-500/20 bg-blue-500/5">
-          <TrendingUp className="h-4 w-4 text-blue-500" />
+        <div className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-500/20 bg-emerald-500/5">
+          <TrendingUp className="h-4 w-4 text-emerald-500" />
         </div>
       </div>
 
@@ -525,16 +526,16 @@ function SignalModel() {
               {signal.label}
             </span>
 
-            <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-green-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
               {signal.value}
             </span>
           </div>
         ))}
       </div>
 
-      <div className="mt-6 rounded-xl border border-blue-500/10 bg-blue-500/[0.03] p-4">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-blue-500">
+      <div className="mt-6 rounded-xl border border-emerald-500/10 bg-emerald-500/[0.03] p-4">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-500">
           Decision
         </p>
 
@@ -565,7 +566,7 @@ function RiskManagement() {
           </p>
         </div>
 
-        <Gauge className="h-5 w-5 text-blue-500" />
+        <Gauge className="h-5 w-5 text-emerald-500" />
       </div>
 
       <div className="mt-8 space-y-4 font-mono text-sm">
@@ -580,7 +581,7 @@ function RiskManagement() {
         </div>
 
         <div className="rounded-xl border border-zinc-800 bg-black/50 p-5">
-          <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-emerald-400">
+          <p className="text-[10px] font-sans font-bold uppercase tracking-[0.2em] text-green-400">
             Take Profit
           </p>
 
@@ -610,7 +611,7 @@ export default function StrategyResearchPage() {
       ====================================================== */}
 
       <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute left-1/2 top-[-300px] h-[650px] w-[900px] -translate-x-1/2 rounded-full bg-blue-500/[0.07] blur-[150px]" />
+        <div className="absolute left-1/2 top-[-300px] h-[650px] w-[900px] -translate-x-1/2 rounded-full bg-white/[0.05] blur-[150px]" />
 
         <div
           className="
@@ -632,61 +633,11 @@ export default function StrategyResearchPage() {
           transition={{ duration: 0.5 }}
           className="pt-8"
         >
-          <Link
-  href="/#trading-lab"
-  className="
-    group inline-flex items-center gap-3
-    rounded-xl
-    border border-zinc-800
-    bg-zinc-950/80
-    px-3 py-2.5
-    text-xs font-semibold
-    tracking-[0.18em]
-    text-zinc-500
-    shadow-sm
-    transition-all duration-300
-
-    hover:border-blue-500/40
-    hover:bg-blue-500/[0.06]
-    hover:text-blue-400
-    hover:shadow-[0_0_25px_rgba(59,130,246,0.08)]
-
-    active:scale-[0.97]
-    active:border-blue-500/60
-    active:bg-blue-500/10
-  "
->
-  <span
-    className="
-      flex h-9 w-9
-      items-center justify-center
-      rounded-lg
-      border border-zinc-800
-      bg-zinc-900
-      text-zinc-500
-      transition-all duration-300
-
-      group-hover:-translate-x-0.5
-      group-hover:border-blue-500/30
-      group-hover:bg-blue-500/10
-      group-hover:text-blue-400
-
-      group-active:scale-95
-    "
-  >
-    <ArrowLeft
-      className="
-        h-4 w-4
-        transition-transform duration-300
-        group-hover:-translate-x-1
-      "
-    />
-  </span>
-
-  <span className="transition-colors duration-300">
-    BACK TO TRADING LAB
-  </span>
-</Link>
+          <FlowButton
+            text="Back to Trading Lab"
+            href="/#trading-lab"
+            variant="dark"
+          />
         </motion.header>
 
         {/* =====================================================
@@ -701,8 +652,8 @@ export default function StrategyResearchPage() {
             className="max-w-5xl"
           >
             <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-blue-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.7)]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.45)]" />
                 Research Active
               </span>
 
@@ -763,7 +714,7 @@ export default function StrategyResearchPage() {
                 Current Stage
               </p>
 
-              <p className="mt-3 font-semibold text-blue-400">
+              <p className="mt-3 font-semibold text-emerald-400">
                 Research
               </p>
             </div>
@@ -777,7 +728,7 @@ export default function StrategyResearchPage() {
         <section className="mt-36">
           <div className="grid gap-14 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-500">
+              <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-500">
                 01 / The Idea
               </p>
 
@@ -804,7 +755,7 @@ export default function StrategyResearchPage() {
 
               <div className="mt-8 rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
                 <div className="flex items-start gap-4">
-                  <Brain className="mt-1 h-5 w-5 shrink-0 text-blue-500" />
+                  <Brain className="mt-1 h-5 w-5 shrink-0 text-emerald-500" />
 
                   <div>
                     <p className="font-semibold text-zinc-200">
@@ -829,7 +780,7 @@ export default function StrategyResearchPage() {
 
         <section className="mt-36">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-500">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-500">
               02 / Research Architecture
             </p>
 
@@ -879,7 +830,7 @@ export default function StrategyResearchPage() {
                   className="flex items-center gap-3 md:block"
                 >
                   <div className="relative flex-1 rounded-2xl border border-zinc-800 bg-zinc-950 p-6">
-                    <Icon className="h-5 w-5 text-blue-500" />
+                    <Icon className="h-5 w-5 text-emerald-500" />
 
                     <p className="mt-5 text-xs font-bold tracking-[0.2em] text-zinc-300">
                       {item.title}
@@ -905,7 +856,7 @@ export default function StrategyResearchPage() {
 
         <section className="mt-36">
           <div className="max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-500">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-500">
               03 / Research Methods
             </p>
 
@@ -945,16 +896,16 @@ export default function StrategyResearchPage() {
                           flex h-12 w-12 shrink-0
                           items-center justify-center
                           rounded-xl
-                          border border-blue-500/20
-                          bg-blue-500/5
+                          border border-emerald-500/20
+                          bg-emerald-500/5
                         "
                       >
-                        <Icon className="h-5 w-5 text-blue-500" />
+                        <Icon className="h-5 w-5 text-emerald-500" />
                       </div>
 
                       <div>
                         <div className="flex flex-wrap items-center gap-3">
-                          <span className="font-mono text-xs text-blue-500/60">
+                          <span className="font-mono text-xs text-emerald-500/60">
                             {method.id}
                           </span>
 
@@ -997,7 +948,7 @@ export default function StrategyResearchPage() {
                       </div>
 
                       <div className="mt-8 rounded-2xl border border-zinc-800 bg-black/50 p-5">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-500">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-500">
                           Why research it?
                         </p>
 
@@ -1008,12 +959,12 @@ export default function StrategyResearchPage() {
 
                       {/* ATR EXTRA */}
                       {method.id === "04" && (
-                        <div className="mt-5 rounded-2xl border border-blue-500/10 bg-blue-500/[0.025] p-5">
+                        <div className="mt-5 rounded-2xl border border-emerald-500/10 bg-emerald-500/[0.025] p-5">
                           <div className="flex items-start gap-4">
-                            <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-blue-500" />
+                            <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-emerald-500" />
 
                             <div>
-                              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-blue-500">
+                              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-500">
                                 Risk Management Application
                               </p>
 
@@ -1040,7 +991,7 @@ export default function StrategyResearchPage() {
                                 </div>
 
                                 <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-4">
-                                  <span className="text-emerald-400">
+                                  <span className="text-green-400">
                                     Take Profit
                                   </span>
 
@@ -1084,7 +1035,7 @@ export default function StrategyResearchPage() {
                                 <div
                                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                                     isBullish
-                                      ? "bg-emerald-500/10 text-emerald-400"
+                                      ? "bg-green-500/10 text-green-400"
                                       : isBearish
                                         ? "bg-red-500/10 text-red-400"
                                         : "bg-zinc-800 text-zinc-500"
@@ -1127,7 +1078,7 @@ export default function StrategyResearchPage() {
 
         <section className="mt-36">
           <div className="max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-500">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-500">
               04 / Signal vs Risk
             </p>
 
@@ -1153,7 +1104,7 @@ export default function StrategyResearchPage() {
 
         <section className="mt-36">
           <div className="max-w-3xl">
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-500">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-500">
               05 / Decision Framework
             </p>
 
@@ -1171,11 +1122,11 @@ export default function StrategyResearchPage() {
           <div className="mt-12 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
             <div className="grid md:grid-cols-2">
               <div className="border-b border-zinc-800 p-7 md:border-b-0 md:border-r md:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/5">
-                  <TrendingUp className="h-5 w-5 text-blue-500" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/5">
+                  <TrendingUp className="h-5 w-5 text-emerald-500" />
                 </div>
 
-                <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-500">
                   Question 01
                 </p>
 
@@ -1201,11 +1152,11 @@ export default function StrategyResearchPage() {
               </div>
 
               <div className="p-7 md:p-10">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-500/5">
-                  <ShieldCheck className="h-5 w-5 text-blue-500" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/5">
+                  <ShieldCheck className="h-5 w-5 text-emerald-500" />
                 </div>
 
-                <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.3em] text-blue-500">
+                <p className="mt-7 text-[10px] font-bold uppercase tracking-[0.3em] text-emerald-500">
                   Question 02
                 </p>
 
@@ -1238,7 +1189,7 @@ export default function StrategyResearchPage() {
 
         <section className="mt-36">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-500">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-emerald-500">
               06 / Research Workflow
             </p>
 
@@ -1274,13 +1225,13 @@ export default function StrategyResearchPage() {
                     md:items-center
                   "
                 >
-                  <span className="font-mono text-sm text-blue-500/50">
+                  <span className="font-mono text-sm text-emerald-500/50">
                     {item.number}
                   </span>
 
                   <div className="flex items-center gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-950">
-                      <Icon className="h-4 w-4 text-blue-500" />
+                      <Icon className="h-4 w-4 text-emerald-500" />
                     </div>
 
                     <div>
@@ -1330,7 +1281,7 @@ export default function StrategyResearchPage() {
                 uppercase tracking-[0.2em]
                 text-zinc-600
                 transition-colors
-                hover:text-blue-400
+                hover:text-emerald-400
               "
             >
               Trading Lab

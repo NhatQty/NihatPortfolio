@@ -1,219 +1,416 @@
 "use client";
 
-import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef } from "react";
 import {
   Brain,
   ChartCandlestick,
   FlaskConical,
-  ArrowUpRight,
 } from "lucide-react";
 
-import Container from "@/lib/container";
-import Reveal from "@/components/animations/Reveal";
+import FlowButton from "@/components/ui/FlowButton";
 
-const labs = [
+import "./tradinglab.css";
+
+gsap.registerPlugin(ScrollTrigger);
+
+/*
+ * Easing yang dipakai untuk SEMUA interpolasi —
+ * classic smoothstep, tanpa tween.
+ */
+const smoothStep = (p: number) => p * p * (3 - 2 * p);
+
+const clamp01 = (value: number) =>
+  Math.min(Math.max(value, 0), 1);
+
+interface LabCard {
+  id: string;
+  word: string;
+  num: string;
+  href: string;
+  icon: React.ElementType;
+  blurb: string;
+}
+
+const labCards: LabCard[] = [
   {
-    icon: Brain,
-    title: "Strategy Research",
-    description:
-      "Exploring quantitative trading ideas through statistical analysis, market observations, and systematic strategy development.",
-    status: "Planning",
+    id: "tl-card-1",
+    word: "Strategy Research",
+    num: "01",
     href: "/tradinglab/strategy-research",
-    active: true,
+    icon: Brain,
+    blurb:
+      "Exploring market behavior through data, statistics, and observation.",
   },
   {
-    icon: ChartCandlestick,
-    title: "Backtesting",
-    description:
-      "Testing and evaluating trading strategies using historical market data to measure performance and risk.",
-    status: "Coming Soon",
-    href: null,
-    active: false,
-  },
-  {
-    icon: FlaskConical,
-    title: "Strategy Development",
-    description:
-      "Transforming researched strategies into a systematic trading framework with signal confirmation and dynamic risk management.",
-    status: "In Progress",
+    id: "tl-card-2",
+    word: "Strategy Development",
+    num: "02",
     href: "/tradinglab/strategy-development",
-    active: true,
+    icon: FlaskConical,
+    blurb:
+      "Turning validated ideas into systematic rules with managed risk.",
+  },
+  {
+    id: "tl-card-3",
+    word: "Backtesting",
+    num: "03",
+    href: "/tradinglab/backtesting",
+    icon: ChartCandlestick,
+    blurb:
+      "Proving the edge against real history before risking anything.",
   },
 ];
 
 export default function TradingLab() {
+  const rootRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+
+    if (!root) return;
+
+    /*
+     * Sequence ini desktop-only, sama seperti spec.
+     */
+    if (window.innerWidth < 1024) return;
+
+    if (
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+
+    const ctx = gsap.context(() => {
+      const cardEls = labCards.map(
+        (card) =>
+          root.querySelector(`#${card.id}`)
+      );
+
+      const innerEls = labCards.map(
+        (card) =>
+          root.querySelector(
+            `#${card.id} .tl-flip-inner`
+          )
+      );
+
+      const header =
+        root.querySelector(".tl-header");
+
+      const stage =
+        root.querySelector(".tl-stage");
+
+      const fanX = ["100%", "0%", "-100%"];
+      const fanR = [-5, 0, 5];
+
+      /*
+       * Intro + flip selesai di 72% progress,
+       * sisanya (80% -> 100%) dipakai untuk
+       * exit drop ke arah certificates.
+       */
+      const SEQ_END = 0.72;
+
+      const pinLen = window.innerHeight * 4;
+
+      /* ==================================================
+         TRIGGER 1 — pin section selama 4 viewport
+      =================================================== */
+
+      ScrollTrigger.create({
+        trigger: root,
+        start: "top top",
+        end: `+=${pinLen}`,
+        pin: true,
+        pinSpacing: true,
+      });
+
+      /* ==================================================
+         TRIGGER 2 — header rise + card fly-in + flip +
+         exit drop. Mulai "top bottom" supaya animasi
+         sudah jalan ketika pin baru saja engage.
+      =================================================== */
+
+      ScrollTrigger.create({
+        trigger: root,
+        start: "top bottom",
+        end: `+=${pinLen}`,
+        scrub: 1,
+        onUpdate: (self) => {
+          const progress = self.progress;
+
+          /* ----------------------------------------------
+             HEADER — naik dari bawah di 70% pertama
+          ------------------------------------------------ */
+
+          const headerProgress = clamp01(
+            progress / 0.7
+          );
+
+          gsap.set(header, {
+            y: gsap.utils.interpolate(
+              "400%",
+              "0%",
+              smoothStep(headerProgress)
+            ),
+          });
+
+          /* ----------------------------------------------
+             CARDS — staggered piecewise sequence
+          ------------------------------------------------ */
+
+          const seq = clamp01(progress / SEQ_END);
+
+          labCards.forEach((_, index) => {
+            const delay = index * 0.5;
+
+            const cardProgress = clamp01(
+              (seq - delay * 0.1) /
+                (0.9 - delay * 0.1)
+            );
+
+            const opacity =
+              cardProgress < 0.2
+                ? smoothStep(cardProgress / 0.2)
+                : 1;
+
+            let y: string;
+            let scale: number;
+
+            if (cardProgress < 0.4) {
+              const t = cardProgress / 0.4;
+              const e = smoothStep(t);
+
+              y = gsap.utils.interpolate(
+                "-100%",
+                "50%",
+                e
+              );
+
+              scale = gsap.utils.interpolate(
+                0.25,
+                0.75,
+                e
+              );
+            } else if (cardProgress < 0.6) {
+              const t =
+                (cardProgress - 0.4) / 0.2;
+              const e = smoothStep(t);
+
+              y = gsap.utils.interpolate(
+                "50%",
+                "0%",
+                e
+              );
+
+              scale = gsap.utils.interpolate(
+                0.75,
+                1,
+                e
+              );
+            } else {
+              y = "0%";
+              scale = 1;
+            }
+
+            /* fan pose -> converge + flip */
+
+            let x: string | number = fanX[index];
+            let rotate: number = fanR[index];
+            let rotationY = 0;
+
+            if (cardProgress >= 1) {
+              x = "0%";
+              rotate = 0;
+              rotationY = 180;
+            } else if (cardProgress >= 0.6) {
+              const n =
+                (cardProgress - 0.6) / 0.4;
+              const e = smoothStep(n);
+
+              x = gsap.utils.interpolate(
+                fanX[index],
+                "0%",
+                e
+              );
+
+              rotate = gsap.utils.interpolate(
+                fanR[index],
+                0,
+                e
+              );
+
+              rotationY = e * 180;
+            }
+
+            gsap.set(cardEls[index], {
+              opacity,
+              y,
+              x,
+              rotate,
+              scale,
+            });
+
+            if (innerEls[index]) {
+              gsap.set(innerEls[index], {
+                rotationY,
+              });
+            }
+          });
+
+          /* ----------------------------------------------
+             EXIT DROP — kartu turun, tenggelam ke
+             arah certificates lalu menghilang.
+             Section punya overflow hidden, jadi
+             kartu ter-clip di boundary bawah.
+          ------------------------------------------------ */
+
+          const exitProgress = clamp01(
+            (progress - 0.8) / 0.2
+          );
+
+          const exitEase =
+            smoothStep(exitProgress);
+
+          gsap.set(stage, {
+            y: gsap.utils.interpolate(
+              "0%",
+              "140%",
+              exitEase
+            ),
+            opacity: gsap.utils.interpolate(
+              1,
+              0,
+              exitEase
+            ),
+          });
+        },
+      });
+    }, rootRef);
+
+    document.fonts.ready.then(() => {
+      if (!cancelled) ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelled = true;
+      ctx.revert();
+    };
+  }, []);
+
   return (
-    <section id="trading-lab" className="py-32">
-      <Container>
-        <Reveal>
-          {/* =========================
-              SECTION HEADER
-          ========================== */}
-          <div className="max-w-3xl">
-            <p className="mb-6 text-lg font-bold uppercase tracking-[0.4em] text-blue-500">
-              Trading Lab
-            </p>
+    <section
+      ref={rootRef}
+      id="trading-lab"
+      className="tl-root tl-section"
+      aria-label="Trading Lab"
+    >
+      <div className="tl-stage">
+        {/* =============================================
+            HEADER
+        ============================================== */}
 
-            <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
-              Research, experimentation, and continuous improvement.
-            </h2>
+        <div className="tl-header">
+          <p className="text-base font-bold uppercase tracking-[0.4em] text-emerald-500 md:text-lg">
+            Trading Lab
+          </p>
 
-            <p className="mt-6 text-lg leading-8 text-zinc-400">
-              This section documents my journey in quantitative trading, from
-              researching trading strategies to building systematic systems
-              and evaluating them through backtesting.
-            </p>
-          </div>
+          <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
+            Research, build, break, repeat.
+          </h2>
 
-          {/* =========================
-              LAB CARDS
-          ========================== */}
-          <div className="mt-16 grid gap-6 md:grid-cols-3">
-            {labs.map((lab) => {
-              const Icon = lab.icon;
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-zinc-400 md:text-lg md:leading-8">
+            Every strategy lives through three stages. Scroll to deal
+            the cards — then open one to see what happens inside each
+            stage.
+          </p>
+        </div>
 
-              const card = (
-                <div
-                  className={`
-                    group relative h-full overflow-hidden rounded-2xl
-                    border border-zinc-800 bg-zinc-900/60 p-8
-                    transition-all duration-300
-                    ${
-                      lab.active
-                        ? "cursor-pointer hover:-translate-y-2 hover:border-blue-500/60 hover:bg-zinc-900"
-                        : "cursor-default opacity-80"
-                    }
-                  `}
-                >
-                  {/* =========================
-                      BACKGROUND GLOW
-                  ========================== */}
-                  <div
-                    className="
-                      pointer-events-none absolute
-                      -right-20 -top-20
-                      h-40 w-40
-                      rounded-full
-                      bg-blue-500/5
-                      blur-3xl
-                      transition-all duration-500
-                      group-hover:bg-blue-500/10
-                    "
-                  />
+        {/* =============================================
+            CARDS
+        ============================================== */}
 
-                  {/* =========================
-                      ICON
-                  ========================== */}
-                  <div
-                    className="
-                      relative flex h-12 w-12
-                      items-center justify-center
-                      rounded-xl
-                      border border-zinc-800
-                      bg-zinc-950
-                      transition-all duration-300
-                      group-hover:border-blue-500/30
-                      group-hover:bg-blue-500/10
-                    "
-                  >
-                    <Icon className="h-6 w-6 text-blue-500" />
+        <div className="tl-cards">
+          {labCards.map((card) => (
+            <div
+              key={card.id}
+              id={card.id}
+              className="tl-card"
+            >
+              <div className="tl-card-float">
+                <div className="tl-flip-inner">
+                  {/* FRONT */}
+
+                  <div className="tl-face tl-front">
+                    <div className="tl-title-row">
+                      <span>{card.word}</span>
+                      <span className="tl-num">
+                        {card.num}
+                      </span>
+                    </div>
+
+                    <div className="tl-front-body">
+                      <div className="tl-icon-chip">
+                        <card.icon />
+                      </div>
+
+                      <p className="tl-blurb">
+                        {card.blurb}
+                      </p>
+                    </div>
+
+                    <div className="tl-title-row">
+                      <span className="tl-num">
+                        {card.num}
+                      </span>
+                      <span>{card.word}</span>
+                    </div>
                   </div>
 
-                  {/* =========================
-                      TITLE + ARROW
-                  ========================== */}
-                  <div className="relative mt-7 flex items-start justify-between gap-4">
-                    <h3 className="text-2xl font-semibold tracking-tight">
-                      {lab.title}
-                    </h3>
+                  {/* BACK — judul besar + tombol akses */}
 
-                    {lab.active && (
-                      <ArrowUpRight
-                        className="
-                          h-5 w-5 shrink-0
-                          text-zinc-700
-                          transition-all duration-300
-                          group-hover:-translate-y-1
-                          group-hover:translate-x-1
-                          group-hover:text-blue-400
-                        "
+                  <div className="tl-face tl-back">
+                    <div className="tl-title-row">
+                      <span>{card.word}</span>
+                      <span className="tl-num">
+                        {card.num}
+                      </span>
+                    </div>
+
+                    <div className="tl-back-body">
+                      <div className="tl-icon-chip">
+                        <card.icon />
+                      </div>
+
+                      <p className="tl-back-title">
+                        {card.word}
+                      </p>
+
+                      <FlowButton
+                        text="Open Section"
+                        href={card.href}
+                        variant="light"
+                        aria-label={`Open ${card.word}`}
                       />
-                    )}
+                    </div>
+
+                    <div className="tl-title-row">
+                      <span className="tl-num">
+                        {card.num}
+                      </span>
+                      <span>Trading Lab</span>
+                    </div>
                   </div>
-
-                  {/* =========================
-                      DESCRIPTION
-                  ========================== */}
-                  <p className="relative mt-4 leading-8 text-zinc-400">
-                    {lab.description}
-                  </p>
-
-                  {/* =========================
-                      STATUS
-                  ========================== */}
-                  <div className="relative mt-8">
-                    <span
-                      className={`
-                        inline-flex rounded-full
-                        border px-4 py-2 text-sm
-                        ${
-                          lab.status === "In Progress"
-                            ? "border-emerald-500/20 bg-emerald-500/5 text-emerald-400"
-                            : lab.status === "Planning"
-                              ? "border-blue-500/20 bg-blue-500/5 text-blue-400"
-                              : "border-zinc-700 bg-zinc-900 text-zinc-500"
-                        }
-                      `}
-                    >
-                      {lab.status}
-                    </span>
-                  </div>
-
-                  {/* =========================
-                      CLICK INDICATOR
-                  ========================== */}
-                  {lab.active && (
-                    <div
-                      className="
-                        pointer-events-none absolute
-                        bottom-0 left-0
-                        h-px w-0
-                        bg-blue-500
-                        transition-all duration-500
-                        group-hover:w-full
-                      "
-                    />
-                  )}
                 </div>
-              );
-
-              {/* =========================
-                  CLICKABLE CARD
-              ========================== */}
-              if (lab.active && lab.href) {
-                return (
-                  <Link
-                    key={lab.title}
-                    href={lab.href}
-                    className="block h-full"
-                  >
-                    {card}
-                  </Link>
-                );
-              }
-
-              {/* =========================
-                  DISABLED CARD
-              ========================== */}
-              return (
-                <div key={lab.title} className="h-full">
-                  {card}
-                </div>
-              );
-            })}
-          </div>
-        </Reveal>
-      </Container>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
