@@ -1,0 +1,78 @@
+============================================================================
+ QUANT TRADING ENGINE - BACKTEST REPORT                                     
+============================================================================
+
+ EQUITY
+ --------------------------------------------------------------------------
+   Initial Capital                          : 10,000.00
+   Final Equity                             : 10,163.95
+   Net Profit                               : 163.95
+   Total Return (%)                         : 1.64 %
+   CAGR (%)                                 : 81.57 %
+
+ TRADES
+ --------------------------------------------------------------------------
+   Number of Trades                         : 4
+   Winning Trades                           : 2
+   Win Rate (%)                             : 50.00 %
+   Profit Factor                            : 1.7842
+   Sum Net Trade PnL                        : 163.95
+
+ RISK
+ --------------------------------------------------------------------------
+   Max Drawdown (%)                         : -1.72 %
+   Sharpe Ratio (bar-based annualization)   : 0.8272
+
+
+ TRADE LIST
+ --------------------------------------------------------------------------
+    #  SIDE   ENTRY TIME        EXIT TIME          ENTRY PX    EXIT PX     NET PNL       R %  REASON
+   -------------------------------------------------------------------------------------------------
+    1  LONG   2026-01-05 01:00  2026-01-05 13:00      99.14      96.06     -103.81   -103.81  STOP_LOSS
+    2  SHORT  2026-01-06 07:00  2026-01-06 15:00      99.44      94.22      193.55    195.58  TAKE_PROFIT
+    3  SHORT  2026-01-08 19:00  2026-01-09 11:00      99.05     101.87     -105.24   -104.31  STOP_LOSS
+    4  SHORT  2026-01-10 12:00  2026-01-10 23:00     101.09      95.88      179.46    179.73  END_OF_DATA
+
+ ENTRY DETAIL - bagaimana entry ditentukan
+ --------------------------------------------------------------------------
+   1. LONG  |  sinyal 2026-01-05 00:00  ->  entry 2026-01-05 01:00 (open candle)
+      Trigger   : 3 BUY / 1 SELL dari 5 metode (butuh 3 vote)
+      Vote      : Session VWAP: SELL | Z-Score: BUY | Std Channel: BUY
+                  ATR Channel: BUY | SMA12+ATR: -
+      ATR       : 2.04  ->  jarak SL 3.06 | TP 6.13
+      Posisi    : 32.63 unit @ 99.14  (notional 3,234.92)
+      Risk      : 100.00 (1.00% dari equity 10,000.00)
+      Level     : SL 96.08 | TP 105.27
+      Exit      : 2026-01-05 13:00 @ 96.06  STOP_LOSS  net -103.81
+
+   2. SHORT  |  sinyal 2026-01-06 06:00  ->  entry 2026-01-06 07:00 (open candle)
+      Trigger   : 1 BUY / 3 SELL dari 5 metode (butuh 3 vote)
+      Vote      : Session VWAP: BUY | Z-Score: - | Std Channel: SELL
+                  ATR Channel: SELL | SMA12+ATR: SELL
+      ATR       : 1.74  ->  jarak SL 2.62 | TP 5.23
+      Posisi    : 37.81 unit @ 99.44  (notional 3,759.71)
+      Risk      : 98.96 (1.00% dari equity 9,896.19)
+      Level     : SL 102.05 | TP 94.20
+      Exit      : 2026-01-06 15:00 @ 94.22  TAKE_PROFIT  net +193.55
+
+   3. SHORT  |  sinyal 2026-01-08 18:00  ->  entry 2026-01-08 19:00 (open candle)
+      Trigger   : 1 BUY / 3 SELL dari 5 metode (butuh 3 vote)
+      Vote      : Session VWAP: BUY | Z-Score: SELL | Std Channel: SELL
+                  ATR Channel: SELL | SMA12+ATR: -
+      ATR       : 1.87  ->  jarak SL 2.81 | TP 5.61
+      Posisi    : 35.97 unit @ 99.05  (notional 3,562.45)
+      Risk      : 100.90 (1.00% dari equity 10,089.74)
+      Level     : SL 101.85 | TP 93.43
+      Exit      : 2026-01-09 11:00 @ 101.87  STOP_LOSS  net -105.24
+
+   4. SHORT  |  sinyal 2026-01-10 11:00  ->  entry 2026-01-10 12:00 (open candle)
+      Trigger   : 1 BUY / 3 SELL dari 5 metode (butuh 3 vote)
+      Vote      : Session VWAP: BUY | Z-Score: - | Std Channel: SELL
+                  ATR Channel: SELL | SMA12+ATR: SELL
+      ATR       : 1.89  ->  jarak SL 2.84 | TP 5.68
+      Posisi    : 35.14 unit @ 101.09  (notional 3,552.21)
+      Risk      : 99.84 (1.00% dari equity 9,984.50)
+      Level     : SL 103.93 | TP 95.40
+      Exit      : 2026-01-10 23:00 @ 95.88  END_OF_DATA  net +179.46
+
+============================================================================

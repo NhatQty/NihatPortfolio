@@ -337,4 +337,31 @@ html.lenis body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 160px 160px;
 }
+
+/* =========================================================
+   PROJECT CARD — sparkline "tergambar" saat hover
+   Dipakai FeaturedProjectCard (thumb overlay).
+   pathLength=1 membuat dasharray/dashoffset cukup 0..1.
+   ========================================================= */
+
+.q-spark {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.q-card:hover .q-spark,
+.q-card:focus-visible .q-spark {
+  stroke-dashoffset: 0;
+}
+
+.q-spark-dot {
+  opacity: 0;
+  transition: opacity 0.35s ease 0.55s;
+}
+
+.q-card:hover .q-spark-dot,
+.q-card:focus-visible .q-spark-dot {
+  opacity: 1;
+}
  

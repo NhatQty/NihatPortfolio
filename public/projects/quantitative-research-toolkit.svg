@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750">
+  <rect width="1200" height="750" fill="#0A0A0A"/>
+
+  <!-- grid halus -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200"/>
+    <path d="M200 0V750M400 0V750M600 0V750M800 0V750M1000 0V750"/>
+  </g>
+
+  <!-- judul -->
+  <g font-family="monospace">
+    <text x="60" y="70" fill="#F5F5F5" fill-opacity="0.85" font-size="26" font-weight="bold" letter-spacing="4">QUANTITATIVE</text>
+    <text x="60" y="104" fill="#A3A3A3" font-size="26" letter-spacing="4">RESEARCH TOOLKIT</text>
+    <rect x="60" y="126" width="120" height="2" fill="#10B981" fill-opacity="0.7"/>
+  </g>
+
+  <!-- kartu modul makro (kiri) -->
+  <g font-family="monospace">
+    <g>
+      <rect x="60" y="180" width="360" height="76" rx="10" fill="#17191C" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="84" y="214" fill="#F5F5F5" fill-opacity="0.9" font-size="20">NFP Analyst</text>
+      <text x="84" y="240" fill="#A3A3A3" font-size="13">payroll · AHE · unemployment</text>
+      <circle cx="396" cy="218" r="6" fill="#10B981"/>
+    </g>
+    <g>
+      <rect x="60" y="272" width="360" height="76" rx="10" fill="#17191C" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="84" y="306" fill="#F5F5F5" fill-opacity="0.9" font-size="20">CPI Analyst</text>
+      <text x="84" y="332" fill="#A3A3A3" font-size="13">headline · core · YoY</text>
+      <circle cx="396" cy="310" r="6" fill="#10B981"/>
+    </g>
+    <g>
+      <rect x="60" y="364" width="360" height="76" rx="10" fill="#17191C" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="84" y="398" fill="#F5F5F5" fill-opacity="0.9" font-size="20">PPI Analyst</text>
+      <text x="84" y="424" fill="#A3A3A3" font-size="13">producer prices · pass-through</text>
+      <circle cx="396" cy="402" r="6" fill="#10B981"/>
+    </g>
+    <g>
+      <rect x="60" y="456" width="360" height="76" rx="10" fill="#17191C" stroke="#ffffff" stroke-opacity="0.08"/>
+      <text x="84" y="490" fill="#F5F5F5" fill-opacity="0.9" font-size="20">FOMC Analyst</text>
+      <text x="84" y="516" fill="#A3A3A3" font-size="13">rates · 2s10s · DXY · probs</text>
+      <circle cx="396" cy="494" r="6" fill="#10B981"/>
+    </g>
+  </g>
+
+  <!-- candlestick (kanan) -->
+  <g stroke-width="3">
+    <line x1="540" y1="330" x2="540" y2="470" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <rect x="532" y="360" width="16" height="80" fill="#A78BFA" fill-opacity="0.35"/>
+
+    <line x1="590" y1="300" x2="590" y2="450" stroke="#A3A3A3" stroke-opacity="0.4"/>
+    <rect x="582" y="330" width="16" height="90" fill="#A3A3A3" fill-opacity="0.2"/>
+
+    <line x1="640" y1="270" x2="640" y2="410" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <rect x="632" y="300" width="16" height="80" fill="#A78BFA" fill-opacity="0.35"/>
+
+    <line x1="690" y1="290" x2="690" y2="440" stroke="#A3A3A3" stroke-opacity="0.4"/>
+    <rect x="682" y="320" width="16" height="90" fill="#A3A3A3" fill-opacity="0.2"/>
+
+    <line x1="740" y1="240" x2="740" y2="390" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <rect x="732" y="270" width="16" height="80" fill="#A78BFA" fill-opacity="0.35"/>
+
+    <line x1="790" y1="260" x2="790" y2="410" stroke="#A3A3A3" stroke-opacity="0.4"/>
+    <rect x="782" y="290" width="16" height="90" fill="#A3A3A3" fill-opacity="0.2"/>
+
+    <line x1="840" y1="220" x2="840" y2="360" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <rect x="832" y="250" width="16" height="70" fill="#A78BFA" fill-opacity="0.35"/>
+
+    <line x1="890" y1="230" x2="890" y2="380" stroke="#A3A3A3" stroke-opacity="0.4"/>
+    <rect x="882" y="260" width="16" height="90" fill="#A3A3A3" fill-opacity="0.2"/>
+
+    <line x1="940" y1="190" x2="940" y2="330" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <rect x="932" y="220" width="16" height="70" fill="#A78BFA" fill-opacity="0.35"/>
+
+    <line x1="990" y1="200" x2="990" y2="350" stroke="#A3A3A3" stroke-opacity="0.4"/>
+    <rect x="982" y="230" width="16" height="90" fill="#A3A3A3" fill-opacity="0.2"/>
+
+    <line x1="1040" y1="160" x2="1040" y2="300" stroke="#A78BFA" stroke-opacity="0.55"/>
+    <rect x="1032" y="190" width="16" height="70" fill="#A78BFA" fill-opacity="0.35"/>
+
+    <line x1="1090" y1="170" x2="1090" y2="320" stroke="#A3A3A3" stroke-opacity="0.4"/>
+    <rect x="1082" y="200" width="16" height="90" fill="#A3A3A3" fill-opacity="0.2"/>
+  </g>
+
+  <!-- garis tren statis (tipis) -->
+  <polyline points="540,470 590,450 640,410 690,440 740,390 790,410 840,360 890,380 940,330 990,350 1040,300 1090,320"
+            fill="none" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- panel ringkasan bawah -->
+  <g font-family="monospace">
+    <rect x="540" y="560" width="250" height="70" rx="12" fill="#17191C" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="566" y="590" fill="#A3A3A3" font-size="13" letter-spacing="2">VOTE THRESHOLD</text>
+    <text x="566" y="618" fill="#A78BFA" font-size="24" font-weight="bold">3 / 5 methods</text>
+
+    <rect x="810" y="560" width="250" height="70" rx="12" fill="#17191C" stroke="#ffffff" stroke-opacity="0.08"/>
+    <text x="836" y="590" fill="#A3A3A3" font-size="13" letter-spacing="2">SAMPLE</text>
+    <text x="836" y="618" fill="#F5F5F5" font-size="24" font-weight="bold">H1 candles</text>
+  </g>
+
+  <!-- pil bawah kiri -->
+  <g font-family="monospace">
+    <rect x="60" y="590" width="220" height="46" rx="23" fill="#10B981" fill-opacity="0.1" stroke="#10B981" stroke-opacity="0.5"/>
+    <text x="170" y="620" text-anchor="middle" fill="#10B981" font-size="16">backtest ready</text>
+
+    <rect x="300" y="590" width="220" height="46" rx="23" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="410" y="620" text-anchor="middle" fill="#A3A3A3" font-size="16">event windows</text>
+  </g>
+</svg>

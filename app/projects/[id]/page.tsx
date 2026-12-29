@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import PageTransition from "@/components/PageTransition";
+import QuantProjectOverview from "@/components/quant/QuantProjectOverview";
 import { projects } from "@/data/projects";
+
+const QUANT_PROJECT_ID = "quantitative-research-toolkit";
 
 type DetailPageProps = {
   params: Promise<{ id: string }>;
@@ -60,6 +63,13 @@ export default async function ProjectDetailPage({
   );
 
   if (!project) notFound();
+
+  /* Proyek Quantitative Research Toolkit memakai halaman
+     overview khusus (Category A + B) yang mengarah ke
+     halaman detail tiap modul. */
+  if (id === QUANT_PROJECT_ID) {
+    return <QuantProjectOverview />;
+  }
 
   return (
     <main className="min-h-screen bg-black">

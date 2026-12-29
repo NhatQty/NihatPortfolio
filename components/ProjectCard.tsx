@@ -29,12 +29,12 @@ export default function ProjectCard({
           block
           rounded-xl
           border
-          border-white/[0.07]
-          bg-zinc-900/40
+          border-[rgba(255,255,255,0.08)]
+          bg-[#17191C]
           transition-all
           duration-300
           hover:-translate-y-1.5
-          hover:border-emerald-500/30
+          hover:border-[rgba(16,185,129,0.4)]
         "
       >
         {/* IMAGE */}
@@ -134,7 +134,7 @@ export default function ProjectCard({
               tracking-[0.22em]
               text-zinc-300
               transition-colors
-              group-hover:text-emerald-400
+              group-hover:text-[#10B981]
             "
           >
             View Project
