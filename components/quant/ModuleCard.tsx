@@ -1,16 +1,58 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { CSSProperties } from "react";
 
-import { moduleIcon } from "@/components/quant/moduleIcons";
-import type { MacroModule } from "@/data/quant-content";
+import { MODULE_ICONS } from "@/components/quant/moduleIcons";
+import type { MacroModule, ModuleSlug } from "@/data/quant-content";
+
+import cpiBackground from "@/cpi_background.png";
+import fomcBackground from "@/fomc_background.png";
+import nfpBackground from "@/nfp_background.png";
+import ppiBackground from "@/ppi_background.png";
+
+import "./module-card.css";
 
 /*
  * Kartu modul makro (Category A) di halaman overview proyek.
  *
- * Ikon berbeda per modul, konsep analitik, tag teknologi,
- * dan interaksi "Explore Module" dengan panah meluncur.
- * Hover: terangkat halus + border emerald (state aktif).
+ * Latar tiap kartu adalah foto "Earth from Space" yang BERBEDA
+ * per modul — foto dipakai sebagai background penuh (cover),
+ * bukan ilustrasi SVG. Di atasnya ada veil untuk keterbacaan,
+ * nomor proyek translusen, ikon, judul, deskripsi pendek, tag
+ * metodologi dan CTA "Explore Module".
+ *
+ * Aksen per kartu — NFP/PPI emerald, CPI/FOMC ungu — dikirim ke
+ * CSS lewat --macro-accent; foto lewat --macro-photo dan
+ * --macro-photo-position. Gerak memakai dua timing saja:
+ * 300ms untuk state, 700ms untuk foto latar.
  */
+
+const ACCENT: Partial<Record<ModuleSlug, string>> = {
+  nfp: "#10B981",
+  cpi: "#A78BFA",
+  ppi: "#10B981",
+  fomc: "#A78BFA",
+};
+
+/*
+ * Foto latar + posisi crop per modul.
+ *
+ * Import statik PNG di Next 16 mengembalikan StaticImageData,
+ * jadi yang dipakai adalah `.src`-nya.
+ *
+ * `position` disetel per foto (bukan seragam center) supaya
+ * objek utama — bumi dari luar angkasa plus subjek kartu —
+ * tetap masuk frame, sementara judul bawaan di sisi kiri gambar
+ * tidak ikut terpotong masuk ke dalam kartu.
+ */
+
+const PHOTO: Partial<Record<ModuleSlug, { src: string; position: string }>> =
+  {
+    nfp: { src: nfpBackground.src, position: "75% 50%" },
+    cpi: { src: cpiBackground.src, position: "80% 50%" },
+    ppi: { src: ppiBackground.src, position: "78% 50%" },
+    fomc: { src: fomcBackground.src, position: "94% 50%" },
+  };
 
 export default function ModuleCard({
   module,
@@ -19,77 +61,62 @@ export default function ModuleCard({
   module: MacroModule;
   href: string;
 }) {
-  const Icon = moduleIcon(module.slug);
+  const Icon = MODULE_ICONS[module.slug] ?? MODULE_ICONS.nfp;
+  const accent = ACCENT[module.slug] ?? "#10B981";
+  const photo = PHOTO[module.slug];
 
   return (
     <Link
       href={href}
-      className="group flex flex-col rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#17191C] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[rgba(16,185,129,0.4)]"
+      className="macro-card"
+      style={
+        {
+          "--macro-accent": accent,
+          "--macro-photo": photo ? `url(${photo.src})` : undefined,
+          "--macro-photo-position": photo?.position ?? "center",
+        } as CSSProperties
+      }
     >
-      {/* HEADER: ikon + index */}
+      {/* LAYER 1 — foto Earth from Space (background penuh kartu) */}
 
-      <div className="flex items-start justify-between gap-3">
-        <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[rgba(255,255,255,0.08)] bg-[#202328] transition-colors duration-300 group-hover:border-[rgba(16,185,129,0.35)] group-hover:bg-[rgba(16,185,129,0.08)]">
-          <Icon
-            aria-hidden="true"
-            className="h-5 w-5 text-[#A3A3A3] transition-colors duration-300 group-hover:text-[#10B981]"
-          />
-        </span>
+      <span className="macro-card__photo" aria-hidden="true" />
 
-        <span className="text-[10px] font-semibold tracking-[0.2em] text-[#A3A3A3]">
-          {module.index}
+      {/* LAYER 2–6 — veil, glow, grain, nomor, hairline */}
+
+      <span className="macro-card__veil" aria-hidden="true" />
+      <span className="macro-card__glow" aria-hidden="true" />
+      <span className="macro-card__grain" aria-hidden="true" />
+
+      <span className="macro-card__index" aria-hidden="true">
+        {module.index}
+      </span>
+
+      <span className="macro-card__rule" aria-hidden="true" />
+
+      {/* IKON — overlay di atas foto, sejajar dengan nomor */}
+
+      <span className="macro-card__icon">
+        <Icon aria-hidden="true" className="h-5 w-5" />
+      </span>
+
+      {/* LAYER 7 — konten */}
+
+      <div className="macro-card__body">
+        <h3 className="macro-card__title">{module.name}</h3>
+
+        <p className="macro-card__text">{module.blurb}</p>
+
+        <ul className="macro-card__tags">
+          {module.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+
+        <span className="macro-card__cta">
+          Explore Module
+          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
         </span>
       </div>
-
-      {/* NAMA + DESKRIPSI */}
-
-      <h3 className="mt-4 text-[15px] font-semibold leading-snug text-[#F5F5F5]">
-        {module.name}
-      </h3>
-
-      <p className="mt-2 text-[12px] leading-relaxed text-[#A3A3A3]">
-        {module.short}
-      </p>
-
-      {/* KONSEP ANALITIK */}
-
-      <ul className="mt-4 space-y-1.5">
-        {module.concepts.map((concept) => (
-          <li
-            key={concept}
-            className="flex items-start gap-2 text-[11.5px] leading-snug text-[#A3A3A3]"
-          >
-            <span
-              aria-hidden="true"
-              className="mt-[6px] h-1 w-1 shrink-0 rounded-full bg-[#A78BFA]"
-            />
-            {concept}
-          </li>
-        ))}
-      </ul>
-
-      {/* TAG */}
-
-      <ul className="mt-4 flex flex-wrap gap-1.5">
-        {module.tags.map((tag) => (
-          <li
-            key={tag}
-            className="rounded-full border border-[rgba(255,255,255,0.08)] bg-[#202328] px-2.5 py-0.5 text-[10px] tracking-wide text-[#A3A3A3]"
-          >
-            {tag}
-          </li>
-        ))}
-      </ul>
-
-      {/* CTA */}
-
-      <span className="mt-5 inline-flex items-center gap-2 border-t border-[rgba(255,255,255,0.08)] pt-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#A3A3A3] transition-colors duration-300 group-hover:text-[#10B981]">
-        Explore Module
-        <ArrowUpRight
-          aria-hidden="true"
-          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
-        />
-      </span>
     </Link>
   );
 }

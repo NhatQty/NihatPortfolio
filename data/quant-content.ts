@@ -78,7 +78,9 @@ export type MacroModule = {
   file: string;
   /** Deskripsi singkat untuk kartu di halaman overview. */
   short: string;
-  /** Konsep analitik utama — dipakai sebagai daftar di kartu. */
+  /** Deskripsi super pendek — hanya untuk kartu overview (anti-sumpek). */
+  blurb: string;
+  /** Konsep analitik utama — dipakai sebagai daftar di halaman detail. */
   concepts: string[];
   /** Tag teknologi / metodologi. */
   tags: string[];
@@ -98,6 +100,8 @@ export const MACRO_MODULES: MacroModule[] = [
     file: "nfp_analyst_engine.py",
     short:
       "Reads the monthly labor report as three standardised surprises, then scores whether the data came in stronger or weaker than consensus.",
+    blurb:
+      "Turns the monthly payrolls report into payroll, wage and unemployment surprises.",
     concepts: [
       "Payroll surprise",
       "Average Hourly Earnings surprise",
@@ -148,6 +152,8 @@ export const MACRO_MODULES: MacroModule[] = [
     file: "cpi_analyst_engine.py",
     short:
       "Compares headline and core consumer inflation against consensus, then places the surprise inside its own historical distribution.",
+    blurb:
+      "Scores headline and core consumer inflation against consensus and its own history.",
     concepts: [
       "Headline CPI",
       "Core CPI",
@@ -197,6 +203,8 @@ export const MACRO_MODULES: MacroModule[] = [
     file: "ppi_analyst_engine.py",
     short:
       "Measures producer-price surprises and whether cost pressure is broadening — without treating PPI as a synonym for CPI.",
+    blurb:
+      "Reads producer-price surprises and whether cost pressure is broadening upstream.",
     concepts: [
       "Headline PPI",
       "Core PPI",
@@ -246,6 +254,8 @@ export const MACRO_MODULES: MacroModule[] = [
     file: "fomc_analyst_engine.py",
     short:
       "Captures the rate decision, the market's confirmation in the 2s/10s curve and DXY, and validates the pre-meeting probability scale.",
+    blurb:
+      "Tracks the rate decision, the 2s/10s curve, DXY and the pre-meeting odds.",
     concepts: [
       "Interest rate changes",
       "US 2-Year Treasury yield",

@@ -12,9 +12,44 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-black">
+    <main className="relative min-h-screen overflow-hidden bg-black">
+      {/* BACKGROUND — gambar abstrak gelap + overlay supaya teks tetap terbaca */}
+      <div className="pointer-events-none fixed inset-0">
+        <div
+          className="
+            absolute
+            inset-0
+            bg-cover
+            bg-center
+            bg-no-repeat
+            opacity-90
+          "
+          style={{ backgroundImage: "url(/images/projects-bg.jpeg)" }}
+        />
+
+        <div
+          className="
+            absolute
+            inset-0
+            bg-gradient-to-b
+            from-black/40
+            via-black/70
+            to-black
+          "
+        />
+
+        {/* Vignette kiri-kanan biar fokus ke konten */}
+        <div
+          className="
+            absolute
+            inset-0
+            bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.75)_100%)]
+          "
+        />
+      </div>
+
       <PageTransition>
-        <div className="mx-auto max-w-6xl px-6 pb-28 pt-36 md:px-10">
+        <div className="relative mx-auto max-w-6xl px-6 pb-28 pt-36 md:px-10">
           {/* HEADER */}
 
           <header className="mb-16">
